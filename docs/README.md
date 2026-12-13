@@ -1,0 +1,17 @@
+# docs
+
+Working notes for **The Last Signal**. This folder is part of the repo; it holds the
+reviews, spikes and runbooks that the task plan asks for.
+
+| File | What it is |
+| --- | --- |
+| [review-task-breakdown.fa.md](review-task-breakdown.fa.md) | Review of the agent task breakdown: blockers, gaps, task-by-task audit |
+| [scaffold.md](scaffold.md) | What the Phase 0 scaffold contains, versions, and the next step |
+
+Documents the plan explicitly calls for and that are **not written yet**:
+
+- `docs/EAS_BUILD.md` — exact EAS commands (T0.2)
+- `docs/RELEASE_CHECKLIST.md` — Play Console submission checklist (T8.3)
+- `PRIVACY.md` — privacy policy source text (T5.3)
+
+Root-level files that carry project state: [../DECISIONS.md](../DECISIONS.md).

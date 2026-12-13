@@ -1,0 +1,80 @@
+# DECISIONS
+
+One entry per decision that had a real trade-off. An implementing agent that has to
+guess something records the guess here instead of leaving it implicit. Newest at the
+bottom.
+
+## D-01 — Expo SDK 58, pinned
+
+SDK 58.1.3 ships React Native 0.88.2 and React 19.3.0. That matters because
+`react-native-google-mobile-ads` v17 requires RN >= 0.86 (verified against the package's
+`peerDependencies`); anything older cannot install the ads module at all.
+
+**Consequence:** do not bump React Native independently of the Expo SDK. Upgrade SDK and
+RN together, then re-run `npx expo install --check`.
+
+## D-02 — Android only, portrait only
+
+`app.json` has no `ios` block and declares `platforms: ["android"]`, `orientation:
+"portrait"`. No iOS-specific code is written.
+
+**Consequence:** `npm run ios` does not exist. `react-native-svg` and friends are chosen
+with Android in mind.
+
+## D-03 — Engine purity is enforced by lint, not by discipline
+
+`eslint.config.js` adds `no-restricted-imports` for `src/engine/**` and `tools/**`:
+React, React Native, any `expo-*`/`@expo/*` package, `react-native-*`, and the Zustand
+stores are errors there. It also blocks `Math.random()` and `Date.now()` inside the
+engine via `no-restricted-properties`.
+
+**Consequence:** randomness is injected as a seeded RNG and time is passed in as an
+argument. This is what makes the solver reproducible and its unit tests stable.
+
+## D-04 — Vitest for `src/engine` + `tools` (no Jest)
+
+The engine and tooling are plain TypeScript; Vitest runs them in a Node environment with
+no React Native transform, so the suite stays fast. `npm test` is `vitest run`.
+
+**Consequence:** a second runner (Jest + `jest-expo`) would be needed only if UI-level
+tests are ever added. Do not mix them inside the same test folder.
+
+## D-05 — Tests live next to the code as `*.test.ts`
+
+`src/theme/colors.test.ts` sets the pattern. `vitest.config.mts` only collects
+`src/**/*.test.ts` and `tools/**/*.test.ts`, so no stray test runner config is needed.
+
+## D-06 — No path aliases yet
+
+Imports are relative (`../src/theme/colors`). Metro resolves tsconfig `paths` only with
+extra configuration; adding aliases now would cost a debugging detour for zero benefit at
+this size.
+
+**Consequence:** revisit if import paths get deep in Phase 3. If aliases are added, enable
+them in Metro first, then in `tsconfig.json`.
+
+## D-07 — Ads module deliberately not installed in T0.1
+
+`react-native-google-mobile-ads` contains native code, so installing it ends the Expo Go
+workflow permanently. It belongs to T0.2 together with `expo-dev-client`,
+`expo-build-properties` (`minSdkVersion: 24`, `targetSdkVersion: 36`) and the New
+Architecture flag.
+
+**Consequence:** from T0.2 onward every device test uses a development build. Re-read the
+review document before starting T0.2.
+
+## D-08 — `noUncheckedIndexedAccess` is on
+
+Grid code (`cells[y][x]`) is the one place where TypeScript's default indexing is unsafe.
+Turned on now, while there are ten lines of code, rather than after the engine exists.
+
+## Open decisions (blockers, answer before Phase 1)
+
+| ID | Question | Why it blocks |
+| --- | --- | --- |
+| Q-01 | Are "limited-move" levels a hard fail state or only a star threshold? | The engine has no `failed` state and no task adds one. Chapters 4 and 5 promise them. |
+| Q-02 | Is "multi-stage puzzles" (Chapter 5) in scope? | Nothing in the level schema or engine models stages. |
+| Q-03 | Do we keep the "multiple routes" promise for Chapter 2? | A generated network is forced; multiple routes need extra filled cells and a generator change. |
+| Q-04 | Source and target connection semantics | Undefined today, and everything downstream (`getConnections`, signal, validator, solver, generator) depends on it. See review P0-1. |
+| Q-05 | Generated-only content, or generated + hand-made signature levels? | A hand-made path needs a level editor, which currently has no task. |
+| Q-06 | Is "Remove Ads" (one-time purchase) in scope? | The design plan mentions it, the task plan has no task for it. |

@@ -1,0 +1,13 @@
+# Normalize line endings so the Windows working copy and any Linux CI agree.
+* text=auto eol=lf
+
+# Assets are binary; never let git touch them.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ttf binary
+*.otf binary
+*.mp3 binary
+*.wav binary
+*.aab binary
+*.apk binary

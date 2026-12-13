@@ -1,0 +1,45 @@
+# THE LAST SIGNAL
+
+Minimalist logic puzzle for Android: rotate circuit tiles until the energy source
+reaches every target. Expo (React Native) + TypeScript.
+
+- **Platform:** Android only (iOS deferred)
+- **Stack:** Expo SDK 58, TypeScript strict, expo-router, Zustand, Reanimated, expo-audio
+- **Status:** Phase 0 — scaffold only. No gameplay code yet.
+
+## Requirements
+
+- Node 24+
+- An Android phone with **Expo Go** (until T0.2) or an EAS development build (from T0.2 on)
+- No Android Studio / Android SDK / Gradle needed on this machine
+
+## Commands
+
+```bash
+npm install          # dependencies
+npm start            # Metro + Expo Go
+npm test             # Vitest (pure TypeScript: engine, levels, tools)
+npm run typecheck    # tsc --noEmit
+npm run lint         # ESLint (enforces engine purity)
+npm run format       # Prettier
+```
+
+## Layout
+
+```
+app/          expo-router screens
+src/engine/   pure TS: types, tiles, rotation, signal, board, scoring
+src/levels/   level JSON (generated + curated)
+src/store/    Zustand stores
+src/components/  Board, Tile, HUD, overlays
+src/services/ ads, audio, haptics, save
+src/theme/    colors, spacing
+tools/        solver, generator, validator, CLI
+docs/         working notes and reviews
+```
+
+## Docs
+
+- [docs/scaffold.md](docs/scaffold.md) — what exists today, versions, next step
+- [docs/review-task-breakdown.fa.md](docs/review-task-breakdown.fa.md) — review of the task plan
+- [DECISIONS.md](DECISIONS.md) — decisions and open questions
