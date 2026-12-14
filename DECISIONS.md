@@ -85,6 +85,29 @@ but npm installs that package nested under `expo/node_modules`, where Babel cann
 it from the project root; Metro then fails with `Cannot find module 'babel-preset-expo'`.
 Declaring it at the root fixes the lookup.
 
+## D-11 — Board cells are a flat, row-major array
+
+`Board = { width, height, cells: Tile[] }` with `index = y * width + x`, and `CellId` is
+that number. The plan's T1.3 signature said `powered: Set<string>`; this uses
+`Set<CellId>` (numbers) instead, which is what the engine and solver actually index by.
+
+**Consequence:** signal results (`powered`, edges) are numeric ids, converted to
+coordinates with `cellCoords(board, id)`. `T3.1` rendering does that conversion at the
+UI boundary. Any code that wants `"x,y"` strings is a bug, not the API.
+
+## D-12 — Source and target: one open side, encoded by rotation (provisional Q-04)
+
+`source` and `target` each have exactly one open side. That side is their base
+connection (`N`) rotated by `rotation`: 0 = N, 1 = E, 2 = S, 3 = W. Both are
+non-rotatable in gameplay — their `rotation` is level data (`direction`), not a move.
+`empty` and `obstacle` have no open sides. A level's winning condition is
+`allTargetsPowered` everywhere (engine, solver, UI); a target counts only if energy
+actually enters through its open side.
+
+**Status:** provisional. Q-04 asked for this rule to be confirmed; it was needed to
+start T1.1. If the answer changes, only `BASE_CONNECTIONS` in `tiles.ts` and the level
+schema need to move.
+
 ## Open decisions (blockers, answer before Phase 1)
 
 | ID | Question | Why it blocks |
@@ -92,6 +115,6 @@ Declaring it at the root fixes the lookup.
 | Q-01 | Are "limited-move" levels a hard fail state or only a star threshold? | The engine has no `failed` state and no task adds one. Chapters 4 and 5 promise them. |
 | Q-02 | Is "multi-stage puzzles" (Chapter 5) in scope? | Nothing in the level schema or engine models stages. |
 | Q-03 | Do we keep the "multiple routes" promise for Chapter 2? | A generated network is forced; multiple routes need extra filled cells and a generator change. |
-| Q-04 | Source and target connection semantics | Undefined today, and everything downstream (`getConnections`, signal, validator, solver, generator) depends on it. See review P0-1. |
+| Q-04 | Source and target connection semantics | **Provisional answer in D-12** — single open side, encoded by rotation. Confirm or override. |
 | Q-05 | Generated-only content, or generated + hand-made signature levels? | A hand-made path needs a level editor, which currently has no task. |
 | Q-06 | Is "Remove Ads" (one-time purchase) in scope? | The design plan mentions it, the task plan has no task for it. |
