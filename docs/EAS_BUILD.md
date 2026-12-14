@@ -1,0 +1,66 @@
+# EAS Build (T0.2)
+
+Everything here runs from the project root. The EAS project is owned by the `gameslab`
+account and is linked through `extra.eas.projectId` in `app.json`; the local repo is
+`git@github.com/3parr0w/last-signal` (`origin`).
+
+## Prerequisites
+
+- A logged-in EAS CLI. Login is interactive in a browser and is done once by the
+  account owner: `npx --yes eas-cli@latest login --browser`. Check with
+  `npx --yes eas-cli@latest whoami`.
+- `eas.json` in the project root (development = APK + dev client, production = AAB,
+  versions are managed remotely by EAS: `appVersionSource: "remote"`, `autoIncrement`).
+- An Android phone for the human part of the acceptance.
+
+## Commands
+
+```bash
+# check who is logged in
+npx --yes eas-cli@latest whoami
+
+# development build (APK, includes expo-dev-client + AdMob test ids)
+npx --yes eas-cli@latest build --profile development --platform android
+
+# production build (AAB, for Play -- T8.2)
+npx --yes eas-cli@latest build --profile production --platform android
+
+# list / inspect builds
+npx --yes eas-cli@latest build:list --platform android
+npx --yes eas-cli@latest build:view <BUILD_ID>
+```
+
+The first Android build asks EAS to generate and store a keystore. Do not download or
+commit it locally; it lives in EAS managed credentials.
+
+## Installing the development build
+
+1. Open the APK link from the build page on the phone and install it.
+2. Start Metro on the PC: `npx expo start --dev-client` (or `npm start`).
+3. Open the dev client, connect to the Metro URL / scan the QR.
+4. On the placeholder screen tap **Open ads debug screen** (shown in `__DEV__` only).
+5. Tap **Show rewarded ad**, watch it through, and confirm the "grants this session"
+   counter increments — that counter only goes up on a real reward callback.
+6. Tap **Show interstitial** and confirm it shows and closes.
+
+Ads only load when the dev client has network access. `TestIds.*` are Google's official
+test unit ids, so the ad is labelled "Test Ad".
+
+## What the acceptance proved (fill in on the phone)
+
+| Check | Result |
+| --- | --- |
+| Development APK builds | pending |
+| Test rewarded ad loads and shows | pending |
+| Reward callback fires (counter increments) | pending |
+| Test interstitial shows | pending |
+
+## Notes
+
+- Expo Go no longer runs this project after T0.2: `react-native-google-mobile-ads` is a
+  native module. Use the development build for everything.
+- `app.json` sets `androidAppId` to Google's test App ID (`ca-app-pub-3940256099942544~3347511713`).
+  Real App/ad-unit ids are production configuration and must never be hardcoded (T5.1,
+  T8.2).
+- Consent (UMP) is NOT wired on the debug screen. T5.3 puts consent before
+  `mobileAds().initialize()`; do not ship the debug screen as-is.

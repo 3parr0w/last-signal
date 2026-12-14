@@ -127,6 +127,27 @@ recommended bound, then falls back to 1 star. The level validator (T2.1) must re
 levels where `recommendedMoves < optimalMoves`; the function still behaves sanely if
 bad data slips through.
 
+## D-15 — Ads spike uses Google's official test ids, and the Expo project is `gameslab`
+
+`react-native-google-mobile-ads` is installed from T0.2 on, together with
+`expo-dev-client` and `expo-build-properties`. The config plugin gets Google's **test**
+App ID (`ca-app-pub-3940256099942544~3347511713`); the debug screen uses
+`TestIds.REWARDED` / `TestIds.INTERSTITIAL`. The link to the debug route is only rendered
+when `__DEV__` is true. `app/ads-debug.tsx` is scaffolding: T5.1 replaces it, and T5.3
+must put consent before `mobileAds().initialize()`.
+
+The EAS project created by the account owner is named `gameslab`, so `expo.slug` (and
+`owner`) in `app.json` are `gameslab`. Keep the slug aligned with the EAS project;
+the user-facing name and Android package stay `The Last Signal` / `com.thelastsignal.game`.
+
+## D-16 — Android build properties and EAS profiles
+
+`expo-build-properties` pins the SDK 58 Android baseline the ads library requires:
+`minSdkVersion: 24`, `compileSdkVersion: 36`, `targetSdkVersion: 36` (Play requires API
+36 for new apps and updates since 31 Aug 2026). `eas.json`:
+`development` = `developmentClient`, internal distribution, APK; `production` = AAB,
+`autoIncrement`; versions are remote-managed (`appVersionSource: "remote"`).
+
 ## Open decisions (blockers, answer before Phase 1)
 
 | ID | Question | Why it blocks |

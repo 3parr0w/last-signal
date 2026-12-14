@@ -1,3 +1,4 @@
+import { Link } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { colors } from '../src/theme/colors';
@@ -13,6 +14,11 @@ export default function PlaceholderScreen() {
       <View style={styles.node} />
       <Text style={styles.title}>THE LAST SIGNAL</Text>
       <Text style={styles.caption}>scaffold · phase 0</Text>
+      {__DEV__ ? (
+        <Link href="/ads-debug" style={styles.link}>
+          Open ads debug screen
+        </Link>
+      ) : null}
     </View>
   );
 }
@@ -41,5 +47,10 @@ const styles = StyleSheet.create({
     color: colors.textMuted,
     fontSize: 12,
     letterSpacing: 1,
+  },
+  link: {
+    color: colors.powered,
+    fontSize: 13,
+    marginTop: spacing.lg,
   },
 });
