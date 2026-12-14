@@ -5,7 +5,7 @@ reaches every target. Expo (React Native) + TypeScript.
 
 - **Platform:** Android only (iOS deferred)
 - **Stack:** Expo SDK 58, TypeScript strict, expo-router, Zustand, Reanimated, expo-audio
-- **Status:** Phase 0 — scaffold only. No gameplay code yet.
+- **Status:** Phase 1 — pure-TypeScript engine implemented and tested (`src/engine`). No UI gameplay yet.
 
 ## Requirements
 
@@ -41,5 +41,6 @@ docs/         working notes and reviews
 ## Docs
 
 - [docs/scaffold.md](docs/scaffold.md) — what exists today, versions, next step
+- [docs/engine.md](docs/engine.md) — engine modules, public API, invariants
 - [docs/review-task-breakdown.fa.md](docs/review-task-breakdown.fa.md) — review of the task plan
 - [DECISIONS.md](DECISIONS.md) — decisions and open questions

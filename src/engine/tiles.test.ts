@@ -8,7 +8,14 @@ import {
   opposite,
   rotateDirection,
 } from './tiles';
-import { DIRECTIONS, ROTATIONS, TILE_TYPES, type Direction, type Rotation, type TileType } from './types';
+import {
+  DIRECTIONS,
+  ROTATIONS,
+  TILE_TYPES,
+  type Direction,
+  type Rotation,
+  type TileType,
+} from './types';
 
 /** Expected open sides at rotations 0, 1, 2, 3 — written out by hand, not derived. */
 const EXPECTED: Record<TileType, Direction[][]> = {
@@ -47,9 +54,7 @@ describe('getConnections', () => {
     for (const type of TILE_TYPES) {
       for (const rotation of ROTATIONS) {
         const label = `${type} @ rotation ${rotation}`;
-        expect(getConnections(createTile(type, rotation)), label).toEqual(
-          EXPECTED[type][rotation],
-        );
+        expect(getConnections(createTile(type, rotation)), label).toEqual(EXPECTED[type][rotation]);
       }
     }
   });

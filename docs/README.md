@@ -7,6 +7,7 @@ reviews, spikes and runbooks that the task plan asks for.
 | --- | --- |
 | [review-task-breakdown.fa.md](review-task-breakdown.fa.md) | Review of the agent task breakdown: blockers, gaps, task-by-task audit |
 | [scaffold.md](scaffold.md) | What the Phase 0 scaffold contains, versions, and the next step |
+| [engine.md](engine.md) | Phase 1 engine: modules, public API, invariants |
 
 Documents the plan explicitly calls for and that are **not written yet**:
 

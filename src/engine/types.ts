@@ -14,14 +14,7 @@ export type Rotation = 0 | 1 | 2 | 3;
 export const ROTATIONS: readonly Rotation[] = [0, 1, 2, 3];
 
 export type TileType =
-  | 'straight'
-  | 'corner'
-  | 'tee'
-  | 'cross'
-  | 'source'
-  | 'target'
-  | 'empty'
-  | 'obstacle';
+  'straight' | 'corner' | 'tee' | 'cross' | 'source' | 'target' | 'empty' | 'obstacle';
 
 export const TILE_TYPES: readonly TileType[] = [
   'straight',
