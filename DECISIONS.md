@@ -68,6 +68,23 @@ review document before starting T0.2.
 Grid code (`cells[y][x]`) is the one place where TypeScript's default indexing is unsafe.
 Turned on now, while there are ten lines of code, rather than after the engine exists.
 
+## D-09 — `react-dom` pinned to 19.3.0 via npm overrides
+
+`expo-router` and `expo` pull `react-dom@19.3.1`, whose peer range is `react@^19.3.1`,
+while the SDK template pins `react@19.3.0`. Every `npm install` that re-resolves the tree
+aborts with `ERESOLVE`. `react-dom` is only used for the web target, which this Android-only
+project does not build, so an `overrides` entry sets it back to 19.3.0 to match React.
+
+**Consequence:** keep the override until Expo publishes an SDK that pins both at the same
+patch. Do not "fix" it by bumping React alone — that breaks the SDK's pinned version pair.
+
+## D-10 — `babel-preset-expo` is an explicit devDependency
+
+`babel.config.js` (needed for the Reanimated / worklets plugin) names `babel-preset-expo`,
+but npm installs that package nested under `expo/node_modules`, where Babel cannot resolve
+it from the project root; Metro then fails with `Cannot find module 'babel-preset-expo'`.
+Declaring it at the root fixes the lookup.
+
 ## Open decisions (blockers, answer before Phase 1)
 
 | ID | Question | Why it blocks |

@@ -17,6 +17,7 @@ of the T0.1 acceptance criteria.
 | expo-audio / expo-haptics | ~58.0.12 / ~58.0.8 | T0.3 spike |
 | @react-native-async-storage/async-storage | 2.2.0 | T4.1 save |
 | zustand | ^5.1.0 | T3.2 game store |
+| babel-preset-expo | ~58.0.30 (dev) | `babel.config.js` resolves it from the project root; npm nested it under `expo/`, so it is an explicit devDependency |
 | vitest | ^5.1.2 | Engine + tooling tests |
 | eslint / eslint-config-expo / prettier | 9.39.x / 58.0.4 / 3.10.x | Lint + formatting |
 
@@ -81,6 +82,12 @@ npm start           # then scan the QR with Expo Go
 - Vitest's default `forks` pool also fails in a sandboxed shell (`EPERM` on `spawn`,
   because a piped child process cannot open a named pipe). `pool: 'threads'` in
   `vitest.config.mts` fixes it and costs nothing for pure TypeScript tests.
+- `npx expo export --platform android` bundles and transforms the app, then fails at the
+  last step (`.hbc` via Hermes) with `spawn EPERM` — the same sandbox child-process rule,
+  not a project problem. The JavaScript bundle itself compiles.
+- `react-dom` is pinned to 19.3.0 through `overrides` in `package.json` (see D-09).
+- Expo CLI rewrote `tsconfig.json`'s `include` (dropped `.expo/types/**` and
+  `expo-env.d.ts` since typed routes are off). That version is committed.
 
 ## Next step
 
