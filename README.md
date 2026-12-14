@@ -5,7 +5,7 @@ reaches every target. Expo (React Native) + TypeScript.
 
 - **Platform:** Android only (iOS deferred)
 - **Stack:** Expo SDK 58, TypeScript strict, expo-router, Zustand, Reanimated, expo-audio
-- **Status:** Phase 1 — pure-TypeScript engine implemented and tested (`src/engine`). No UI gameplay yet.
+- **Status:** Phase 0 + Phase 1 — scaffold, EAS dev build, ads/audio debug screens, and the pure-TypeScript engine (`src/engine`). No UI gameplay yet; device acceptance for T0.2/T0.3 is pending.
 
 ## Requirements
 

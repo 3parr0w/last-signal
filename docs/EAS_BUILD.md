@@ -50,10 +50,19 @@ test unit ids, so the ad is labelled "Test Ad".
 
 | Check | Result |
 | --- | --- |
-| Development APK builds | pending |
-| Test rewarded ad loads and shows | pending |
-| Reward callback fires (counter increments) | pending |
-| Test interstitial shows | pending |
+| Development APK builds | ✅ build `ab7e20eb-1b0d-479c-92bf-e9ab6f20b510` (commit `d679f15`, versionCode 3) |
+| Test rewarded ad loads and shows | pending (HUMAN-GATE) |
+| Reward callback fires (counter increments) | pending (HUMAN-GATE) |
+| Test interstitial shows | pending (HUMAN-GATE) |
+
+Install link: https://expo.dev/accounts/gameslab/projects/gameslab/builds/ab7e20eb-1b0d-479c-92bf-e9ab6f20b510
+
+## Build history
+
+| Build | Result | Notes |
+| --- | --- | --- |
+| `47828f51-9641-4f9b-96ec-4f1254c6d8d1` | ❌ failed | `:app:checkDebugAarMetadata`: Expo SDK 58 modules require `compileSdk 37`, app was compiled against 36. Fixed in `d679f15`. |
+| `ab7e20eb-1b0d-479c-92bf-e9ab6f20b510` | ✅ finished | After `compileSdk 37`, `expo-asset` added, invalid `edgeToEdgeEnabled` removed. |
 
 ## Notes
 
