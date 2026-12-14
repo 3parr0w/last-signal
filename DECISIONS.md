@@ -108,6 +108,25 @@ actually enters through its open side.
 start T1.1. If the answer changes, only `BASE_CONNECTIONS` in `tiles.ts` and the level
 schema need to move.
 
+## D-13 — Taps, undo and reset semantics
+
+- One tap on a tile that actually rotates = one move. Taps on locked or
+  non-rotatable tiles (`cross`, `source`, `target`, `empty`, `obstacle`) and taps
+  outside the board are ignored: the same `GameState` instance is returned and no
+  move is counted.
+- `undo` restores the previous board and decrements the move counter; it is a no-op
+  with an empty history.
+- `reset` returns to the initial board **and** sets moves to 0 and clears the undo
+  history. Reset is irreversible — `undo` after `reset` does nothing.
+- Invariant: `history.length === moves` after every operation.
+
+## D-14 — Star thresholds are computed in one place
+
+`calculateStars(moves, recommended, optimal)` checks the optimal bound first, then the
+recommended bound, then falls back to 1 star. The level validator (T2.1) must reject
+levels where `recommendedMoves < optimalMoves`; the function still behaves sanely if
+bad data slips through.
+
 ## Open decisions (blockers, answer before Phase 1)
 
 | ID | Question | Why it blocks |
