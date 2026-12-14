@@ -157,6 +157,18 @@ dependency (expo-doctor flags it otherwise). `android.edgeToEdgeEnabled` is not 
 field in the SDK 58 app config schema and is removed; edge-to-edge is the platform
 default.
 
+## D-17 — T0.3 audio/haptics approach: one preloaded player + Light impact
+
+`app/audio-debug.tsx` preloads `assets/sounds/tap.wav` with a single `useAudioPlayer`
+instance for the lifetime of the screen. Each press does `seekTo(0)` + `play()` and
+`Haptics.impactAsync(ImpactFeedbackStyle.Light)`. `AppState` pauses the player when the
+app leaves the foreground. The 60 ms wav was generated locally (simple decaying click),
+so there is no third-party asset licence to track.
+
+**Pending (HUMAN-GATE):** the perceived-latency note the task asks for can only be
+written after testing the development build on a real (preferably low-end) phone; fill
+in the results table in [docs/audio-haptics.md](docs/audio-haptics.md).
+
 ## Open decisions (blockers, answer before Phase 1)
 
 | ID | Question | Why it blocks |

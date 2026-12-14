@@ -15,9 +15,14 @@ export default function PlaceholderScreen() {
       <Text style={styles.title}>THE LAST SIGNAL</Text>
       <Text style={styles.caption}>scaffold · phase 0</Text>
       {__DEV__ ? (
-        <Link href="/ads-debug" style={styles.link}>
-          Open ads debug screen
-        </Link>
+        <>
+          <Link href="/ads-debug" style={styles.link}>
+            Open ads debug screen
+          </Link>
+          <Link href="/audio-debug" style={styles.link}>
+            Open audio &amp; haptics debug screen
+          </Link>
+        </>
       ) : null}
     </View>
   );
