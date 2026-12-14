@@ -142,11 +142,20 @@ the user-facing name and Android package stay `The Last Signal` / `com.thelastsi
 
 ## D-16 — Android build properties and EAS profiles
 
-`expo-build-properties` pins the SDK 58 Android baseline the ads library requires:
-`minSdkVersion: 24`, `compileSdkVersion: 36`, `targetSdkVersion: 36` (Play requires API
-36 for new apps and updates since 31 Aug 2026). `eas.json`:
-`development` = `developmentClient`, internal distribution, APK; `production` = AAB,
-`autoIncrement`; versions are remote-managed (`appVersionSource: "remote"`).
+`expo-build-properties` pins the Android baseline: `minSdkVersion: 24`,
+`compileSdkVersion: 37`, `targetSdkVersion: 36`. `minSdkVersion` 24 is the ads library's
+floor; `targetSdkVersion` 36 is the Play requirement for new apps and updates since
+31 Aug 2026. **`compileSdkVersion` must stay 37**: Expo SDK 58's own modules
+(`expo.modules.asset`, filesystem, font, audio, haptics, linking, router, statusbar)
+declare AAR metadata requiring compileSdk 37, and pinning 36 fails
+`:app:checkDebugAarMetadata` (seen in the first EAS build). `eas.json`: `development` =
+`developmentClient`, internal distribution, APK; `production` = AAB, `autoIncrement`;
+versions are remote-managed (`appVersionSource: "remote"`).
+
+`expo-asset` is a required peer dependency of `expo-audio` and must be a direct
+dependency (expo-doctor flags it otherwise). `android.edgeToEdgeEnabled` is not a valid
+field in the SDK 58 app config schema and is removed; edge-to-edge is the platform
+default.
 
 ## Open decisions (blockers, answer before Phase 1)
 

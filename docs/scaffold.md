@@ -37,25 +37,16 @@ the SDK's own compatibility map — not from `latest`.
   the worker-thread pool (`.mts` keeps Vite from treating the config as CommonJS).
 - `app.json` — Android only, portrait, dark, new architecture on.
 
-## Not installed on purpose
+## T0.2 additions (ads + development build)
 
-`react-native-google-mobile-ads` is **not** a dependency yet. It ships native code, so
-installing it ends the Expo Go workflow for good. It belongs to T0.2, together with:
+T0.2 installed `react-native-google-mobile-ads`, `expo-dev-client` and
+`expo-build-properties`, and linked the project to EAS (`owner: gameslab`,
+`extra.eas.projectId`). From here on **Expo Go no longer runs the project** — use the
+development build. Build properties: `minSdkVersion: 24`, `compileSdkVersion: 37`,
+`targetSdkVersion: 36`. The compile SDK must be 37 because Expo SDK 58's own modules
+require it (see D-16); target 36 satisfies Play's requirement from 31 Aug 2026.
 
-```bash
-npx expo install react-native-google-mobile-ads expo-dev-client expo-build-properties
-```
-
-and this in `app.json` (numbers verified against the library's own prerequisites page):
-
-```json
-["expo-build-properties", {
-  "android": { "minSdkVersion": 24, "targetSdkVersion": 36, "compileSdkVersion": 36 }
-}]
-```
-
-`minSdkVersion` 24 is the ads library's Android floor. `targetSdkVersion` 36 is what
-Google Play requires for new apps and updates from 31 August 2026.
+See [EAS_BUILD.md](EAS_BUILD.md) for the commands and the device verification steps.
 
 ## Verify locally
 
@@ -91,7 +82,6 @@ npm start           # then scan the QR with Expo Go
 
 ## Next step
 
-T0.2 (ads + native build spike). Read
-[review-task-breakdown.fa.md](review-task-breakdown.fa.md) §P0-3 and §P0-1 first — P0-1
-(the source/target connection rules) has to be settled before T1.1, and P0-2 before
-Chapter 4.
+T0.3 (audio + haptics spike on a real phone), then T0.2's human acceptance on the device
+(see the checklist in [EAS_BUILD.md](EAS_BUILD.md)). The engine (Phase 1) is already
+implemented — see [engine.md](engine.md).
