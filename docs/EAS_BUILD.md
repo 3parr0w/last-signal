@@ -66,8 +66,10 @@ Install link: https://expo.dev/accounts/gameslab/projects/gameslab/builds/ab7e20
 
 ## Notes
 
-- Expo Go no longer runs this project after T0.2: `react-native-google-mobile-ads` is a
-  native module. Use the development build for everything.
+- The ads spike requires the development build: `react-native-google-mobile-ads` is a
+  native module Expo Go does not ship. The shell and the audio/haptics spike still run in
+  Expo Go (use `npm run start:go`); the ads debug route shows an "Ads spike unavailable"
+  note there (D-19). Use the development build for ads acceptance.
 - `app.json` sets `androidAppId` to Google's test App ID (`ca-app-pub-3940256099942544~3347511713`).
   `iosAppId` is also set to Google's iOS test App ID (`ca-app-pub-3940256099942544~1458002511`)
   only to silence the config plugin's repeated "No 'iosAppId'" warning: iOS is not a build

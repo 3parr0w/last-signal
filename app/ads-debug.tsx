@@ -1,137 +1,50 @@
-import { useEffect, useRef, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import mobileAds, { TestIds, useInterstitialAd, useRewardedAd } from 'react-native-google-mobile-ads';
+import { lazy, Suspense } from 'react';
+import { StyleSheet, Text, TurboModuleRegistry, View } from 'react-native';
 
 import { colors } from '../src/theme/colors';
 import { spacing } from '../src/theme/spacing';
 
-type SdkStatus = 'initializing' | 'ready' | 'error';
-
 /**
- * T0.2 spike screen: proves the AdMob native module works inside an EAS development
- * build. It uses Google's official TEST app/unit ids only (see DECISIONS.md D-15).
- *
- * This is throwaway scaffolding. T5.1 replaces it with the real ads service, and
- * T5.3 puts the UMP consent flow in front of `mobileAds().initialize()` — the
- * library's own rule is consent first, then init.
+ * Guard for the T0.2 ads spike. The native AdMob module only exists in the EAS
+ * development build; Expo Go does not ship it. Importing the JS library there
+ * throws at module load time (TurboModuleRegistry.getEnforcing), which would also
+ * crash the router's dev-time route validation for every screen. So the screen
+ * itself is loaded lazily, and only when the native module is actually present.
  */
-export default function AdsDebugScreen() {
-  const [sdkStatus, setSdkStatus] = useState<SdkStatus>('initializing');
-  const [rewardGrants, setRewardGrants] = useState(0);
+const hasAdsNativeModule = TurboModuleRegistry.get('RNGoogleMobileAdsModule') != null;
 
-  useEffect(() => {
-    let cancelled = false;
-    mobileAds()
-      .initialize()
-      .then(() => {
-        if (!cancelled) setSdkStatus('ready');
-      })
-      .catch(() => {
-        if (!cancelled) setSdkStatus('error');
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+const AdsDebugScreen = hasAdsNativeModule
+  ? lazy(() => import('../src/features/ads/AdsDebugScreen'))
+  : null;
 
-  const ready = sdkStatus === 'ready';
-
-  const rewarded = useRewardedAd({ adUnitId: TestIds.REWARDED, autoLoad: ready });
-  const interstitial = useInterstitialAd({ adUnitId: TestIds.INTERSTITIAL, autoLoad: ready });
-
-  // Count actual reward grants only when the reward flips to earned.
-  const lastEarned = useRef(false);
-  useEffect(() => {
-    if (rewarded.earnedReward && !lastEarned.current) {
-      setRewardGrants((count) => count + 1);
-    }
-    lastEarned.current = rewarded.earnedReward;
-  }, [rewarded.earnedReward]);
-
-  // Re-arm after an ad is dismissed so the next press has something to show.
-  // `load` has stable identity per the library's v17 hook contract.
-  const { load: loadRewarded, status: rewardedStatus } = rewarded;
-  useEffect(() => {
-    if (rewardedStatus === 'closed') loadRewarded();
-  }, [rewardedStatus, loadRewarded]);
-
-  const { load: loadInterstitial, status: interstitialStatus } = interstitial;
-  useEffect(() => {
-    if (interstitialStatus === 'closed') loadInterstitial();
-  }, [interstitialStatus, loadInterstitial]);
-
-  const rewardError =
-    rewarded.status === 'error' || rewarded.status === 'no-fill' ? rewarded.error.message : null;
-  const interstitialError =
-    interstitial.status === 'error' || interstitial.status === 'no-fill'
-      ? interstitial.error.message
-      : null;
-
-  const rewardRetryable = rewarded.status === 'error' || rewarded.status === 'no-fill';
-  const interstitialRetryable =
-    interstitial.status === 'error' || interstitial.status === 'no-fill';
+export default function AdsDebugRoute() {
+  if (!AdsDebugScreen) {
+    return (
+      <View style={styles.root}>
+        <Text style={styles.heading}>Ads spike unavailable</Text>
+        <Text style={styles.note}>
+          react-native-google-mobile-ads is a native module that Expo Go does not include. Run
+          the project as the EAS development build (npm start, then open it from the dev
+          client) to use this screen; the rest of the app works here.
+        </Text>
+      </View>
+    );
+  }
 
   return (
-    <ScrollView style={styles.root} contentContainerStyle={styles.content}>
-      <Text style={styles.heading}>Ads spike</Text>
-      <Text style={styles.note}>
-        Google test ads only. This screen is T0.2 scaffolding; T5.1 replaces it with the real
-        ads manager and consent flow.
-      </Text>
-
-      <Text style={styles.status}>SDK: {sdkStatus}</Text>
-
-      <View style={styles.card}>
-        <Text style={styles.cardTitle}>Rewarded</Text>
-        <Text style={styles.status}>status: {rewarded.status}</Text>
-        <Text style={styles.status}>
-          reward earned: {rewarded.earnedReward ? 'yes' : 'no'}
-        </Text>
-        <Text style={styles.status}>grants this session: {rewardGrants}</Text>
-        {rewardError ? <Text style={styles.error}>{rewardError}</Text> : null}
-        <Pressable
-          style={[styles.button, rewarded.status !== 'loaded' && styles.buttonDisabled]}
-          disabled={rewarded.status !== 'loaded'}
-          onPress={() => rewarded.show()}
-        >
-          <Text style={styles.buttonText}>Show rewarded ad</Text>
-        </Pressable>
-        {rewardRetryable ? (
-          <Pressable style={styles.button} onPress={rewarded.retry}>
-            <Text style={styles.buttonText}>Retry rewarded</Text>
-          </Pressable>
-        ) : null}
-      </View>
-
-      <View style={styles.card}>
-        <Text style={styles.cardTitle}>Interstitial</Text>
-        <Text style={styles.status}>status: {interstitial.status}</Text>
-        {interstitialError ? <Text style={styles.error}>{interstitialError}</Text> : null}
-        <Pressable
-          style={[styles.button, interstitial.status !== 'loaded' && styles.buttonDisabled]}
-          disabled={interstitial.status !== 'loaded'}
-          onPress={() => interstitial.show()}
-        >
-          <Text style={styles.buttonText}>Show interstitial</Text>
-        </Pressable>
-        {interstitialRetryable ? (
-          <Pressable style={styles.button} onPress={interstitial.retry}>
-            <Text style={styles.buttonText}>Retry interstitial</Text>
-          </Pressable>
-        ) : null}
-      </View>
-    </ScrollView>
+    <Suspense fallback={<View style={styles.root} />}>
+      <AdsDebugScreen />
+    </Suspense>
   );
 }
 
 const styles = StyleSheet.create({
   root: {
     flex: 1,
-    backgroundColor: colors.background,
-  },
-  content: {
+    justifyContent: 'center',
     padding: spacing.md,
-    gap: spacing.md,
+    gap: spacing.sm,
+    backgroundColor: colors.background,
   },
   heading: {
     color: colors.text,
@@ -142,40 +55,5 @@ const styles = StyleSheet.create({
     color: colors.textMuted,
     fontSize: 13,
     lineHeight: 18,
-  },
-  card: {
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
-    borderWidth: 1,
-    borderRadius: spacing.sm,
-    padding: spacing.md,
-    gap: spacing.sm,
-  },
-  cardTitle: {
-    color: colors.text,
-    fontSize: 16,
-    fontWeight: '600',
-  },
-  status: {
-    color: colors.textMuted,
-    fontSize: 13,
-  },
-  error: {
-    color: colors.warning,
-    fontSize: 13,
-  },
-  button: {
-    backgroundColor: colors.poweredDim,
-    borderRadius: spacing.sm,
-    paddingVertical: spacing.sm,
-    alignItems: 'center',
-  },
-  buttonDisabled: {
-    opacity: 0.4,
-  },
-  buttonText: {
-    color: colors.text,
-    fontSize: 14,
-    fontWeight: '600',
   },
 });

@@ -43,8 +43,11 @@ the SDK's own compatibility map — not from `latest`.
 
 T0.2 installed `react-native-google-mobile-ads`, `expo-dev-client` and
 `expo-build-properties`, and linked the project to EAS (`owner: gameslab`,
-`extra.eas.projectId`). From here on **Expo Go no longer runs the project** — use the
-development build. Build properties: `minSdkVersion: 24`, `compileSdkVersion: 37`,
+`extra.eas.projectId`). The ads spike needs the development build: AdMob is a native module
+that Expo Go does not ship. The shell and audio spike still run in Expo Go; the ads debug
+route is guarded with `TurboModuleRegistry.get` and lazy-loads its real screen, so Expo Go
+shows an "Ads spike unavailable" note instead of crashing (D-19). Run Expo Go explicitly with
+`npm run start:go`. Build properties: `minSdkVersion: 24`, `compileSdkVersion: 37`,
 `targetSdkVersion: 36`. The compile SDK must be 37 because Expo SDK 58's own modules
 require it (see D-16); target 36 satisfies Play's requirement from 31 Aug 2026.
 

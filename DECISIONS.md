@@ -180,6 +180,19 @@ for an Android-only project, so the plugin now gets Google's official iOS **test
 configured. Both apps ids are test ids and must be replaced with production values in
 T5.1/T8.2.
 
+## D-19 — Expo Go guard for the ads debug route
+
+Expo Go does not ship `RNGoogleMobileAdsModule`, and
+`react-native-google-mobile-ads` calls `TurboModuleRegistry.getEnforcing` at module load.
+Because expo-router validates (loads) every route in development, statically importing the
+library from `app/ads-debug.tsx` crashed the whole app in Expo Go with a missing-default-export
+warning plus the TurboModule invariant. `app/ads-debug.tsx` now checks
+`TurboModuleRegistry.get('RNGoogleMobileAdsModule') != null` and only then lazy-loads
+`src/features/ads/AdsDebugScreen.tsx` (which keeps the static library import). Outside the
+development build the route renders an "Ads spike unavailable" note. Ads testing still
+requires the EAS development build (D-15). `npm start` stays `expo start --dev-client`;
+`npm run start:go` is the explicit Expo Go entry point for the shell and audio spike.
+
 ## Open decisions (blockers, answer before Phase 1)
 
 | ID | Question | Why it blocks |

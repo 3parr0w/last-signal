@@ -5,6 +5,7 @@
   "main": "expo-router/entry",
   "scripts": {
     "start": "expo start --dev-client",
+    "start:go": "expo start --go",
     "android": "expo start --android",
     "test": "vitest run",
     "test:watch": "vitest",

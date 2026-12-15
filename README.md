@@ -10,7 +10,9 @@ reaches every target. Expo (React Native) + TypeScript.
 ## Requirements
 
 - Node 24+
-- An Android phone with the **EAS development build** (since T0.2 the ads native module means Expo Go can no longer run the project)
+- An Android phone with **Expo Go** (shell and audio spike) or the **EAS development build**
+  (required for the ads spike, because `react-native-google-mobile-ads` is a native module
+  that Expo Go does not include)
 - No Android Studio / Android SDK / Gradle needed on this machine
 
 ## Commands
@@ -18,6 +20,7 @@ reaches every target. Expo (React Native) + TypeScript.
 ```bash
 npm install          # dependencies
 npm start            # Metro for the development build (expo start --dev-client)
+npm run start:go     # Metro for Expo Go (ads debug screen shows an "unavailable" note)
 npm test             # Vitest (pure TypeScript: engine, levels, tools)
 npm run typecheck    # tsc --noEmit
 npm run lint         # ESLint (enforces engine purity)
