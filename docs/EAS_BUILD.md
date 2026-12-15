@@ -64,6 +64,22 @@ Install link: https://expo.dev/accounts/gameslab/projects/gameslab/builds/ab7e20
 | `47828f51-9641-4f9b-96ec-4f1254c6d8d1` | ❌ failed | `:app:checkDebugAarMetadata`: Expo SDK 58 modules require `compileSdk 37`, app was compiled against 36. Fixed in `d679f15`. |
 | `ab7e20eb-1b0d-479c-92bf-e9ab6f20b510` | ✅ finished | After `compileSdk 37`, `expo-asset` added, invalid `edgeToEdgeEnabled` removed. |
 
+## Why the development APK is ~280 MB
+
+It is a **debug development client**, not a release build. Measured breakdown of
+`ab7e20eb` (uncompressed inside the APK):
+
+| Part | Size |
+| --- | --- |
+| native libs: `x86` 70 MB + `x86_64` 68 MB + `arm64-v8a` 69 MB + `armeabi-v7a` 41 MB | ~249 MB |
+| `classes*.dex` (debug build, not minified: 10 dex files) | ~65 MB |
+| resources + assets | ~5 MB |
+
+`buildArchs` is now `["arm64-v8a", "armeabi-v7a"]`, which drops the two x86 sets
+(~138 MB of libs) on the next build. The production build is a different story:
+release variant + R8 (`enableMinifyInReleaseBuilds`) + resource shrinking + an AAB that
+Play splits per device. Turn those on when preparing T8.2.
+
 ## Notes
 
 - The ads spike requires the development build: `react-native-google-mobile-ads` is a

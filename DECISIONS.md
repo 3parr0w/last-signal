@@ -157,6 +157,12 @@ dependency (expo-doctor flags it otherwise). `android.edgeToEdgeEnabled` is not 
 field in the SDK 58 app config schema and is removed; edge-to-edge is the platform
 default.
 
+`buildArchs` is limited to `arm64-v8a` and `armeabi-v7a`. The default four-ABI set
+doubles the dev APK with `x86`/`x86_64` binaries that only matter for emulators, and
+this machine has no Android Studio/emulator. The first dev APK (280 MB) had
+~70 MB `x86` + ~68 MB `x86_64` native libraries. Production AABs benefit the same way
+(Play still splits per device).
+
 ## D-17 — T0.3 audio/haptics approach: one preloaded player + Light impact
 
 `app/audio-debug.tsx` preloads `assets/sounds/tap.wav` with a single `useAudioPlayer`
