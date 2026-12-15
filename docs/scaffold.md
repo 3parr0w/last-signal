@@ -35,7 +35,9 @@ the SDK's own compatibility map — not from `latest`.
 - `tsconfig.json` — `strict` plus `noUncheckedIndexedAccess`.
 - `vitest.config.mts` — collects `src/**/*.test.ts` and `tools/**/*.test.ts` only, and uses
   the worker-thread pool (`.mts` keeps Vite from treating the config as CommonJS).
-- `app.json` — Android only, portrait, dark, new architecture on.
+- `app.json` — Android only, portrait, dark. New Architecture is mandatory in SDK 58
+  (RN 0.82+), so there is no `newArchEnabled` flag; the SDK 58 config schema rejects it
+  (expo-doctor flagged it, removed in T0.3 follow-up).
 
 ## T0.2 additions (ads + development build)
 
@@ -54,7 +56,7 @@ See [EAS_BUILD.md](EAS_BUILD.md) for the commands and the device verification st
 npm run typecheck   # tsc --noEmit
 npm test            # vitest run
 npm run lint
-npm start           # then scan the QR with Expo Go
+npm start           # expo start --dev-client; open the QR in the EAS development build
 ```
 
 ## Environment notes for the next agent

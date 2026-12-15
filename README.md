@@ -10,14 +10,14 @@ reaches every target. Expo (React Native) + TypeScript.
 ## Requirements
 
 - Node 24+
-- An Android phone with **Expo Go** (until T0.2) or an EAS development build (from T0.2 on)
+- An Android phone with the **EAS development build** (since T0.2 the ads native module means Expo Go can no longer run the project)
 - No Android Studio / Android SDK / Gradle needed on this machine
 
 ## Commands
 
 ```bash
 npm install          # dependencies
-npm start            # Metro + Expo Go
+npm start            # Metro for the development build (expo start --dev-client)
 npm test             # Vitest (pure TypeScript: engine, levels, tools)
 npm run typecheck    # tsc --noEmit
 npm run lint         # ESLint (enforces engine purity)

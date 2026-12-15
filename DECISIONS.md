@@ -169,6 +169,17 @@ so there is no third-party asset licence to track.
 written after testing the development build on a real (preferably low-end) phone; fill
 in the results table in [docs/audio-haptics.md](docs/audio-haptics.md).
 
+## D-18 — SDK 58 config: drop `newArchEnabled`, add the iOS AdMob test id
+
+`app.json` no longer sets `newArchEnabled`. The New Architecture has been mandatory since
+SDK 55 (RN 0.82+) and the SDK 58 config schema rejects the field as an additional
+property; `npx expo-doctor` failed its schema check because of it. The
+`react-native-google-mobile-ads` config plugin warns whenever `iosAppId` is missing, even
+for an Android-only project, so the plugin now gets Google's official iOS **test** App ID
+(`ca-app-pub-3940256099942544~1458002511`). iOS remains out of scope; no iOS build is
+configured. Both apps ids are test ids and must be replaced with production values in
+T5.1/T8.2.
+
 ## Open decisions (blockers, answer before Phase 1)
 
 | ID | Question | Why it blocks |

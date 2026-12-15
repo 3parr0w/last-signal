@@ -36,7 +36,7 @@ commit it locally; it lives in EAS managed credentials.
 ## Installing the development build
 
 1. Open the APK link from the build page on the phone and install it.
-2. Start Metro on the PC: `npx expo start --dev-client` (or `npm start`).
+2. Start Metro on the PC: `npm start` (runs `expo start --dev-client`).
 3. Open the dev client, connect to the Metro URL / scan the QR.
 4. On the placeholder screen tap **Open ads debug screen** (shown in `__DEV__` only).
 5. Tap **Show rewarded ad**, watch it through, and confirm the "grants this session"
@@ -69,7 +69,9 @@ Install link: https://expo.dev/accounts/gameslab/projects/gameslab/builds/ab7e20
 - Expo Go no longer runs this project after T0.2: `react-native-google-mobile-ads` is a
   native module. Use the development build for everything.
 - `app.json` sets `androidAppId` to Google's test App ID (`ca-app-pub-3940256099942544~3347511713`).
-  Real App/ad-unit ids are production configuration and must never be hardcoded (T5.1,
-  T8.2).
+  `iosAppId` is also set to Google's iOS test App ID (`ca-app-pub-3940256099942544~1458002511`)
+  only to silence the config plugin's repeated "No 'iosAppId'" warning: iOS is not a build
+  platform. Real App/ad-unit ids are production configuration and must never be hardcoded
+  (T5.1, T8.2).
 - Consent (UMP) is NOT wired on the debug screen. T5.3 puts consent before
   `mobileAds().initialize()`; do not ship the debug screen as-is.
