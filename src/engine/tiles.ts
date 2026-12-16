@@ -6,7 +6,7 @@ import {
   type Rotation,
   type Tile,
   type TileType,
-} from './types';
+} from '@/engine/types';
 
 /**
  * Base orientation (rotation 0) for every tile type.

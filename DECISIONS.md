@@ -44,14 +44,12 @@ tests are ever added. Do not mix them inside the same test folder.
 `src/theme/colors.test.ts` sets the pattern. `vitest.config.mts` only collects
 `src/**/*.test.ts` and `tools/**/*.test.ts`, so no stray test runner config is needed.
 
-## D-06 — No path aliases yet
+## D-06 — No path aliases yet (superseded by D-22)
 
-Imports are relative (`../src/theme/colors`). Metro resolves tsconfig `paths` only with
-extra configuration; adding aliases now would cost a debugging detour for zero benefit at
-this size.
+Imports were relative (`../src/theme/colors`). Metro resolves tsconfig `paths` only with
+extra configuration; adding aliases at scaffold time would have cost a debugging detour.
 
-**Consequence:** revisit if import paths get deep in Phase 3. If aliases are added, enable
-them in Metro first, then in `tsconfig.json`.
+**Status:** superseded by D-22 (2026-12-16). Imports now use the `@/` alias; see D-22.
 
 ## D-07 — Ads module deliberately not installed in T0.1
 
@@ -242,6 +240,21 @@ normalized output of `validateLevel`.
 **Consequence:** `validateLevel` must stay free of solver imports so the app can run it
 at load. Solvability, "the initial state is unsolved", and "`optimalMoves` equals the
 solver optimum" are checked in T2.1b, not here.
+
+## D-22 — Path aliases: `@/*` → `src/*`, `@assets/*` → `assets/*`
+
+Imports address project code through tsconfig `compilerOptions.paths` instead of relative
+paths: `@/engine/board`, `@/levels/levelSchema`, `@/theme/colors`, and
+`@assets/sounds/tap.wav` for asset `require`s. Expo SDK 58's Metro resolver reads
+`tsconfig.json` paths natively (`experiments.tsconfigPaths` defaults to true), so the app
+needs no `metro.config.js` or Babel plugin. Vitest does not read tsconfig paths, so
+`vitest.config.mts` repeats the same mapping in `resolve.alias`; keep the two in sync.
+The engine purity lint patterns now also block `@/store` and `@/store/*`.
+
+**Consequence:** every import under `app/`, `src/` and `tools/` uses an alias — no
+relative imports. The `@/` prefix means `src/`. Adding a new top-level code directory
+means adding a path entry in both `tsconfig.json` and `vitest.config.mts`. Supersedes
+D-06.
 
 ## Open decisions (blockers, answer before Phase 1)
 

@@ -1,9 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import mobileAds, { TestIds, useInterstitialAd, useRewardedAd } from 'react-native-google-mobile-ads';
+import mobileAds, {
+  TestIds,
+  useInterstitialAd,
+  useRewardedAd,
+} from 'react-native-google-mobile-ads';
 
-import { colors } from '../../theme/colors';
-import { spacing } from '../../theme/spacing';
+import { colors } from '@/theme/colors';
+import { spacing } from '@/theme/spacing';
 
 type SdkStatus = 'initializing' | 'ready' | 'error';
 
@@ -79,8 +83,8 @@ export default function AdsDebugScreen() {
     <ScrollView style={styles.root} contentContainerStyle={styles.content}>
       <Text style={styles.heading}>Ads spike</Text>
       <Text style={styles.note}>
-        Google test ads only. This screen is T0.2 scaffolding; T5.1 replaces it with the real
-        ads manager and consent flow.
+        Google test ads only. This screen is T0.2 scaffolding; T5.1 replaces it with the real ads
+        manager and consent flow.
       </Text>
 
       <Text style={styles.status}>SDK: {sdkStatus}</Text>
@@ -88,9 +92,7 @@ export default function AdsDebugScreen() {
       <View style={styles.card}>
         <Text style={styles.cardTitle}>Rewarded</Text>
         <Text style={styles.status}>status: {rewarded.status}</Text>
-        <Text style={styles.status}>
-          reward earned: {rewarded.earnedReward ? 'yes' : 'no'}
-        </Text>
+        <Text style={styles.status}>reward earned: {rewarded.earnedReward ? 'yes' : 'no'}</Text>
         <Text style={styles.status}>grants this session: {rewardGrants}</Text>
         {rewardError ? <Text style={styles.error}>{rewardError}</Text> : null}
         <Pressable

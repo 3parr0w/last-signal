@@ -1,8 +1,8 @@
 import { lazy, Suspense } from 'react';
 import { StyleSheet, Text, TurboModuleRegistry, View } from 'react-native';
 
-import { colors } from '../src/theme/colors';
-import { spacing } from '../src/theme/spacing';
+import { colors } from '@/theme/colors';
+import { spacing } from '@/theme/spacing';
 
 /**
  * Guard for the T0.2 ads spike. The native AdMob module only exists in the EAS
@@ -14,7 +14,7 @@ import { spacing } from '../src/theme/spacing';
 const hasAdsNativeModule = TurboModuleRegistry.get('RNGoogleMobileAdsModule') != null;
 
 const AdsDebugScreen = hasAdsNativeModule
-  ? lazy(() => import('../src/features/ads/AdsDebugScreen'))
+  ? lazy(() => import('@/features/ads/AdsDebugScreen'))
   : null;
 
 export default function AdsDebugRoute() {
@@ -23,9 +23,9 @@ export default function AdsDebugRoute() {
       <View style={styles.root}>
         <Text style={styles.heading}>Ads spike unavailable</Text>
         <Text style={styles.note}>
-          react-native-google-mobile-ads is a native module that Expo Go does not include. Run
-          the project as the EAS development build (npm start, then open it from the dev
-          client) to use this screen; the rest of the app works here.
+          react-native-google-mobile-ads is a native module that Expo Go does not include. Run the
+          project as the EAS development build (npm start, then open it from the dev client) to use
+          this screen; the rest of the app works here.
         </Text>
       </View>
     );

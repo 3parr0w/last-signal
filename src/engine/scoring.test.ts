@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { calculateStars } from './scoring';
+import { calculateStars } from '@/engine/scoring';
 
 describe('calculateStars', () => {
   it('grants 3 stars at or below the optimal move count', () => {

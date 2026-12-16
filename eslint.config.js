@@ -37,7 +37,10 @@ module.exports = [
             { group: ['expo', 'expo-*', '@expo/*'], message: purityMessage },
             { group: ['react-native-*', '@react-native*'], message: purityMessage },
             { group: ['zustand'], message: purityMessage },
-            { group: ['../store/*', '../../src/store/*'], message: purityMessage },
+            {
+              group: ['../store/*', '../../src/store/*', '@/store', '@/store/*'],
+              message: purityMessage,
+            },
           ],
         },
       ],

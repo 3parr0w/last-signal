@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { boardFrom } from './__tests__/helpers';
-import { computeSignal, type SignalResult } from './signal';
+import { boardFrom } from '@/engine/__tests__/helpers';
+import { computeSignal, type SignalResult } from '@/engine/signal';
 
 function edgePairs(result: SignalResult): number[][] {
   return result.edges.map((edge) => [edge.from, edge.to]);

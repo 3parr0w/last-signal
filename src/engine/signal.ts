@@ -1,6 +1,6 @@
-import { cellCoords, cellIndexOf } from './board';
-import { getConnections, opposite } from './tiles';
-import type { Board, CellId, Direction } from './types';
+import { cellCoords, cellIndexOf } from '@/engine/board';
+import { getConnections, opposite } from '@/engine/tiles';
+import type { Board, CellId, Direction } from '@/engine/types';
 
 const DELTAS: Record<Direction, { readonly dx: number; readonly dy: number }> = {
   N: { dx: 0, dy: -1 },

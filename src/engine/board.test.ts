@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { cellCoords, cellIndexOf, createBoard, isInBounds, tileAt } from './board';
-import { boardFrom } from './__tests__/helpers';
-import { createTile } from './tiles';
+import { boardFrom } from '@/engine/__tests__/helpers';
+import { cellCoords, cellIndexOf, createBoard, isInBounds, tileAt } from '@/engine/board';
+import { createTile } from '@/engine/tiles';
 
 describe('createBoard', () => {
   it('copies the cells array instead of aliasing the caller’s array', () => {

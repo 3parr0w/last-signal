@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { colors } from './colors';
+import { colors } from '@/theme/colors';
 
 describe('theme colors', () => {
   it('defines every token as a 6-digit hex value', () => {

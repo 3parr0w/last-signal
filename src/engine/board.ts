@@ -1,4 +1,4 @@
-import type { Board, CellId, Tile } from './types';
+import type { Board, CellId, Tile } from '@/engine/types';
 
 /**
  * Boards store cells in a flat, row-major array: index = y * width + x (D-11).

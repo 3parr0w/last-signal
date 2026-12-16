@@ -1,6 +1,6 @@
-import { cellIndexOf, isInBounds } from './board';
-import { DISTINCT_ROTATIONS, isRotatable } from './tiles';
-import type { Board, Rotation, Tile } from './types';
+import { cellIndexOf, isInBounds } from '@/engine/board';
+import { DISTINCT_ROTATIONS, isRotatable } from '@/engine/tiles';
+import type { Board, Rotation, Tile } from '@/engine/types';
 
 /**
  * Collapse rotations that produce the same connections, so a straight tile reports

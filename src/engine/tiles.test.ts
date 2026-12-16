@@ -7,7 +7,7 @@ import {
   isRotatable,
   opposite,
   rotateDirection,
-} from './tiles';
+} from '@/engine/tiles';
 import {
   DIRECTIONS,
   ROTATIONS,
@@ -15,7 +15,7 @@ import {
   type Direction,
   type Rotation,
   type TileType,
-} from './types';
+} from '@/engine/types';
 
 /** Expected open sides at rotations 0, 1, 2, 3 — written out by hand, not derived. */
 const EXPECTED: Record<TileType, Direction[][]> = {

@@ -1,8 +1,8 @@
 import { Link } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { colors } from '../src/theme/colors';
-import { spacing } from '../src/theme/spacing';
+import { colors } from '@/theme/colors';
+import { spacing } from '@/theme/spacing';
 
 /**
  * T0.1 placeholder screen. It exists to prove the shell boots in a dark theme on

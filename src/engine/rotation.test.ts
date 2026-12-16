@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { boardFrom } from './__tests__/helpers';
-import { normalizedRotation, rotateTile } from './rotation';
-import { createTile, getConnections } from './tiles';
-import type { Board, TileType, Rotation } from './types';
+import { boardFrom } from '@/engine/__tests__/helpers';
+import { normalizedRotation, rotateTile } from '@/engine/rotation';
+import { createTile, getConnections } from '@/engine/tiles';
+import type { Board, Rotation, TileType } from '@/engine/types';
 
 function rotateNTimes(board: Board, x: number, y: number, times: number): Board {
   let current = board;

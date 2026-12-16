@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { computeSignal } from '../engine/signal';
+import { computeSignal } from '@/engine/signal';
 import {
   directionToRotation,
   levelToBoard,
@@ -10,7 +10,7 @@ import {
   MIN_LEVEL_ID,
   validateLevel,
   type LevelDefinition,
-} from './levelSchema';
+} from '@/levels/levelSchema';
 
 interface RawLevel {
   id?: unknown;

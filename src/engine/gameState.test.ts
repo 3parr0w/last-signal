@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { boardFrom } from './__tests__/helpers';
-import { applyTap, createGameState, reset, undo } from './gameState';
-import { getConnections } from './tiles';
-import type { Board } from './types';
+import { boardFrom } from '@/engine/__tests__/helpers';
+import { applyTap, createGameState, reset, undo } from '@/engine/gameState';
+import { getConnections } from '@/engine/tiles';
+import type { Board } from '@/engine/types';
 
 function baseBoard(): Board {
   return boardFrom(3, 2, {

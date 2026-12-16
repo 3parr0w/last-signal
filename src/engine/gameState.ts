@@ -1,5 +1,5 @@
-import { rotateTile } from './rotation';
-import type { Board } from './types';
+import { rotateTile } from '@/engine/rotation';
+import type { Board } from '@/engine/types';
 
 /**
  * Pure, immutable game state. The Zustand store (T3.2) is a thin wrapper around

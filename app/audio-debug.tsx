@@ -10,10 +10,10 @@ import {
   Text,
 } from 'react-native';
 
-import { colors } from '../src/theme/colors';
-import { spacing } from '../src/theme/spacing';
+import { colors } from '@/theme/colors';
+import { spacing } from '@/theme/spacing';
 
-const TAP_SOUND = require('../assets/sounds/tap.wav');
+const TAP_SOUND = require('@assets/sounds/tap.wav');
 
 const INITIAL_APP_STATE = (AppState.currentState ?? 'active') as AppStateStatus;
 
@@ -73,8 +73,8 @@ export default function AudioDebugScreen() {
       </Pressable>
 
       <Text style={styles.note}>
-        Record the felt latency and the chosen approach in DECISIONS.md when testing on the
-        real low-end phone.
+        Record the felt latency and the chosen approach in DECISIONS.md when testing on the real
+        low-end phone.
       </Text>
     </ScrollView>
   );

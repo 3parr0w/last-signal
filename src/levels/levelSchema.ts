@@ -1,5 +1,5 @@
-import { createBoard, tileAt } from '../engine/board';
-import { createTile, getConnections, isRotatable, opposite } from '../engine/tiles';
+import { createBoard, tileAt } from '@/engine/board';
+import { createTile, getConnections, isRotatable, opposite } from '@/engine/tiles';
 import {
   DIRECTIONS,
   ROTATIONS,
@@ -8,7 +8,7 @@ import {
   type Rotation,
   type Tile,
   type TileType,
-} from '../engine/types';
+} from '@/engine/types';
 
 /**
  * Level JSON schema and structural validator (T2.1a).

@@ -1,6 +1,6 @@
-import { createBoard } from '../board';
-import { createTile } from '../tiles';
-import type { Board, Rotation, Tile, TileType } from '../types';
+import { createBoard } from '@/engine/board';
+import { createTile } from '@/engine/tiles';
+import type { Board, Rotation, Tile, TileType } from '@/engine/types';
 
 export interface Placement {
   type: TileType;
