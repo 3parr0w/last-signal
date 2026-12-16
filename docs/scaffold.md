@@ -87,6 +87,8 @@ npm start           # expo start --dev-client; open the QR in the EAS developmen
 
 ## Next step
 
-T0.3 (audio + haptics spike on a real phone), then T0.2's human acceptance on the device
-(see the checklist in [EAS_BUILD.md](EAS_BUILD.md)). The engine (Phase 1) is already
-implemented — see [engine.md](engine.md).
+T0.2/T0.3 device acceptance is still pending (HUMAN-GATE; see the checklist in
+[EAS_BUILD.md](EAS_BUILD.md) and [audio-haptics.md](audio-haptics.md)). The engine
+(Phase 1) and the level schema + structural validator (T2.1a, see
+[levels.md](levels.md)) are implemented. The next coding step is the solver (T2.2),
+followed by semantic level validation (T2.1b) — see DECISIONS.md D-21.

@@ -8,6 +8,7 @@ reviews, spikes and runbooks that the task plan asks for.
 | [review-task-breakdown.fa.md](review-task-breakdown.fa.md) | Review of the agent task breakdown: blockers, gaps, task-by-task audit |
 | [scaffold.md](scaffold.md) | What the Phase 0 scaffold contains, versions, and the next step |
 | [engine.md](engine.md) | Phase 1 engine: modules, public API, invariants |
+| [levels.md](levels.md) | T2.1a level JSON format, structural validator, board conversion |
 | [EAS_BUILD.md](EAS_BUILD.md) | EAS build commands, dev-client install and ad-spike steps (T0.2) |
 | [audio-haptics.md](audio-haptics.md) | T0.3 audio/haptics spike: approach and device checklist |
 

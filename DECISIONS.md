@@ -199,6 +199,50 @@ development build the route renders an "Ads spike unavailable" note. Ads testing
 requires the EAS development build (D-15). `npm start` stays `expo start --dev-client`;
 `npm run start:go` is the explicit Expo Go entry point for the shell and audio spike.
 
+## D-20 — Level JSON format and structural validator (T2.1a)
+
+A level is a JSON object with these fields:
+
+- `id` — stable integer, 1..100.
+- `width`, `height` — integers, 2..12 independently (boards may be rectangular).
+- `source` — `{ x, y, direction }`, exactly one per level.
+- `targets` — non-empty array of `{ x, y, direction }`.
+- `tiles` — sparse list of `{ x, y, type, rotation, locked }`. `type` is one of
+  `straight`, `corner`, `tee`, `cross`, `empty`, `obstacle`; `source`/`target` are
+  declared only through the fields above. Omitted `rotation` defaults to 0 and omitted
+  `locked` to `false`; every cell not listed is `empty`.
+- `optimalMoves`, `recommendedMoves` — positive integers with
+  `recommendedMoves >= optimalMoves` (D-14).
+
+`direction` (N/E/S/W) is the terminal's single open side (D-12). `validateLevel` in
+`src/levels/levelSchema.ts` is a hand-written validator with no zod dependency. It never
+throws on malformed data and returns either `{ ok: true, level }` (normalized, defaults
+filled) or `{ ok: false, issues }`, where each issue is `{ path, message }` (for example
+`targets[0].direction`). Structural checks cover field types and ranges, exactly one
+source, at least one target, unique positions across source/targets/tiles, valid
+rotation, both directions pointing into the board, and every target having at least one
+neighbor that could connect to its open side (an unlocked rotatable neighbor may be
+turned; locked and fixed tiles must already face it). `levelToBoard(level)` converts a
+validated level to the engine `Board`, filling unlisted cells with `empty` and loading
+source/target tiles as `locked: true` with rotation from `direction` through
+`directionToRotation`.
+
+**Consequence:** `src/levels/index.ts` is the public surface; generated level JSON and
+the id-ordered catalog are wired in T2.3/T2.4. The app validates level data on load and
+shows "level unavailable" for an `ok: false` result instead of crashing (review P1-19).
+
+## D-21 — T2.1 split: structural validation now, semantic validation after the solver
+
+The task plan's T2.1 required checking solvability and solver-consistent move counts
+while the solver itself is T2.2 (review P0-4). T2.1a — schema, structural validation,
+the level id rule and board conversion — is complete and depends only on the engine.
+T2.1b (semantic validation) is deferred until the solver exists and will reuse the
+normalized output of `validateLevel`.
+
+**Consequence:** `validateLevel` must stay free of solver imports so the app can run it
+at load. Solvability, "the initial state is unsolved", and "`optimalMoves` equals the
+solver optimum" are checked in T2.1b, not here.
+
 ## Open decisions (blockers, answer before Phase 1)
 
 | ID | Question | Why it blocks |
