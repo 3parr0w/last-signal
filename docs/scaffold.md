@@ -84,11 +84,18 @@ npm start           # expo start --dev-client; open the QR in the EAS developmen
 - `react-dom` is pinned to 19.3.0 through `overrides` in `package.json` (see D-09).
 - Expo CLI rewrote `tsconfig.json`'s `include` (dropped `.expo/types/**` and
   `expo-env.d.ts` since typed routes are off). That version is committed.
+- In some shells on this machine the `node` on PATH is v14.21.3 while nvm has
+  v24.22.3 installed. Under Node 14, `npm test` fails inside Vitest with
+  `SyntaxError: Unexpected token '??='` and ESLint fails on `Object.hasOwn`. Prepend
+  `C:\Users\Office 3\AppData\Roaming\nvm\v24.22.3` to PATH (or switch nvm to 24.22.3)
+  before running npm/npx; Node 24+ remains the project requirement.
 
 ## Next step
 
 T0.2/T0.3 device acceptance is still pending (HUMAN-GATE; see the checklist in
 [EAS_BUILD.md](EAS_BUILD.md) and [audio-haptics.md](audio-haptics.md)). The engine
-(Phase 1) and the level schema + structural validator (T2.1a, see
-[levels.md](levels.md)) are implemented. The next coding step is the solver (T2.2),
-followed by semantic level validation (T2.1b) — see DECISIONS.md D-21.
+(Phase 1), the level schema + structural validator (T2.1a, see
+[levels.md](levels.md)), and the minimum-tap solver (T2.2, see
+[solver.md](solver.md)) are implemented. The next coding step is semantic level
+validation (T2.1b), which consumes the solver — see DECISIONS.md D-21 and D-23 — then
+the generator/catalog (T2.3/T2.4).

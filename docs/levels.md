@@ -65,14 +65,16 @@ Issue paths point into the JSON, for example `source.direction`, `targets[0].x`,
   unlocked rotatable neighbor may be turned into place, a locked or fixed tile must
   already face the target.
 
-Not checked here — these are **T2.1b**, after the solver (T2.2) exists:
+Not checked here — these are **T2.1b**, which can now consume the T2.2 solver
+([solver.md](solver.md)):
 
 - the level is solvable;
 - the initial state is unsolved;
 - `optimalMoves` equals the solver's true optimum.
 
 This is the T2.1a/T2.1b split recorded in [DECISIONS.md](../DECISIONS.md) D-21; the
-original T2.1 depended on the solver that comes after it (review P0-4).
+original T2.1 depended on the solver that comes after it (review P0-4). The solver now
+exists in `tools/solver.ts`, but the semantic validator is still not implemented.
 
 At runtime the loader must use the `ok: false` result to show a "level unavailable"
 message instead of crashing (review P1-19). `validateLevel` is safe to call on untrusted
@@ -92,8 +94,9 @@ Board cells are row-major (`index = y * width + x`, D-11). The conversion does n
 mutate the level data and does not mutate anything in the engine (`createBoard` copies
 the cell array).
 
-## Out of scope for T2.1a
+## Outside T2.1a
 
-- Level JSON files, the ordered catalog, `levels:build` / `levels:check` (T2.2–T2.4).
-- Solver, generator and curating (T2.2, T2.3, T7.x).
+- Level JSON files, the ordered catalog, `levels:build` / `levels:check` (T2.3/T2.4).
+- The T2.2 minimum-tap solver now lives in `tools/solver.ts` (see [solver.md](solver.md));
+  generator and curating are still pending (T2.3, T7.x).
 - A chapter/name field: the schema is intentionally minimal until T7.1 needs grouping.

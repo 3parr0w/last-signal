@@ -5,7 +5,7 @@ reaches every target. Expo (React Native) + TypeScript.
 
 - **Platform:** Android only (iOS deferred)
 - **Stack:** Expo SDK 58, TypeScript strict, expo-router, Zustand, Reanimated, expo-audio
-- **Status:** Phase 0 + Phase 1 and T2.1a — scaffold, EAS dev build, ads/audio debug screens, the pure-TypeScript engine (`src/engine`), and the level JSON schema + structural validator (`src/levels`). No gameplay UI, solver or generated levels yet; device acceptance for T0.2/T0.3 is pending.
+- **Status:** Phase 0 + Phase 1, T2.1a and the T2.2 solver — scaffold, EAS dev build, ads/audio debug screens, the pure-TypeScript engine (`src/engine`), the level JSON schema + structural validator (`src/levels`), and the budgeted exact minimum-tap solver (`tools/solver.ts`). No gameplay UI, semantic validator, generator or level JSON yet; device acceptance for T0.2/T0.3 is pending.
 
 ## Requirements
 
@@ -46,5 +46,6 @@ docs/         working notes and reviews
 - [docs/scaffold.md](docs/scaffold.md) — what exists today, versions, next step
 - [docs/engine.md](docs/engine.md) — engine modules, public API, invariants
 - [docs/levels.md](docs/levels.md) — level JSON format, structural validator, board conversion (T2.1a)
+- [docs/solver.md](docs/solver.md) — minimum-tap solver API, IDA* search, budgets (T2.2)
 - [docs/review-task-breakdown.fa.md](docs/review-task-breakdown.fa.md) — review of the task plan
 - [DECISIONS.md](DECISIONS.md) — decisions and open questions

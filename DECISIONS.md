@@ -244,17 +244,58 @@ solver optimum" are checked in T2.1b, not here.
 ## D-22 — Path aliases: `@/*` → `src/*`, `@assets/*` → `assets/*`
 
 Imports address project code through tsconfig `compilerOptions.paths` instead of relative
-paths: `@/engine/board`, `@/levels/levelSchema`, `@/theme/colors`, and
-`@assets/sounds/tap.wav` for asset `require`s. Expo SDK 58's Metro resolver reads
+paths: `@/engine/board`, `@/levels/levelSchema`, `@/theme/colors`,
+`@assets/sounds/tap.wav` for asset `require`s, and (since D-24) `@tools/solver` for tool
+modules. Expo SDK 58's Metro resolver reads
 `tsconfig.json` paths natively (`experiments.tsconfigPaths` defaults to true), so the app
 needs no `metro.config.js` or Babel plugin. Vitest does not read tsconfig paths, so
 `vitest.config.mts` repeats the same mapping in `resolve.alias`; keep the two in sync.
-The engine purity lint patterns now also block `@/store` and `@/store/*`.
+The engine purity lint patterns now also block `@/store` and `@/store/*`. D-24 extends
+the same mechanism with `@tools/*`.
 
 **Consequence:** every import under `app/`, `src/` and `tools/` uses an alias — no
 relative imports. The `@/` prefix means `src/`. Adding a new top-level code directory
 means adding a path entry in both `tsconfig.json` and `vitest.config.mts`. Supersedes
 D-06.
+
+## D-23 — T2.2 solver: budgeted IDA* with a relaxed-path lower bound
+
+T2.2 needs the true minimum number of clockwise taps (and one tap sequence achieving it),
+not just a feasible solve. A state in `tools/solver.ts` is the vector of canonical tap
+counts per rotatable tile (`0..states-1`; one extra full turn never helps). Iterative
+deepening A* explores those states one clockwise tap at a time. Its admissible heuristic
+is a Dijkstra path relaxation from the currently powered region to each unpowered target:
+it charges the taps required to open the incoming/outgoing ports along the path and the
+start tile's departing port, but ignores disconnection of the currently powered region
+and target sharing. The lower bound is the maximum over unpowered targets. States are
+deduplicated per iteration (`seen`), heuristic values are cached, and a heuristic of 0
+means the actual engine ports power every target.
+
+The public API is `solveBoard(board, options?)`, `solveLevel(level, options?)` and
+`clockwiseTaps(fromState, toState, stateCount)`. `SolveResult.status` is one of `optimal`,
+`unsolvable` or `inconclusive`; only an exhausted exact search may say `unsolvable` or
+`optimal`. `inconclusive` is returned when either work cap fires: `maxNodes` (deterministic
+count of heuristic evaluations, default `DEFAULT_MAX_NODES = 6000`) or an optional
+`timeLimitMs` checked against a caller-injected `now` clock (D-03). `solveLevel` ignores
+the level's declared move counts and computes the real optimum; `taps.length` equals
+`optimalMoves` and taps are repeated `{ x, y }` coordinates.
+
+**Consequence:** typical boards solve in a few dozen to a few thousand evaluations; dense
+adversarial boards may return `inconclusive` by design instead of blocking. T2.1b must
+not equate `inconclusive` with unsolvable, and the generator can raise `maxNodes` for
+hard candidates. `clockwiseTaps` owns the P1-4 modulo fix
+(`(((to - from) % count) + count) % count`). `tools/solver.test.ts` adds 14 tests,
+including an independent brute-force oracle over 300 deterministic random 3x3 boards.
+
+## D-24 — `@tools/*` path alias for tool modules and tests
+
+T2.2 needs to import `tools/solver.ts` from its sibling test without a relative import.
+D-22 only defines `@/*` (src) and `@assets/*`. `tsconfig.json` now maps `@tools/*` to
+`./tools/*`; `vitest.config.mts` mirrors it. This extends D-22 rather than changing how
+app/src imports work; the app does not import tool modules.
+
+**Consequence:** tools tests use `@tools/solver`; adding another tools module is imported
+the same way. TypeScript, Vitest and Metro all read the same tsconfig path mapping.
 
 ## Open decisions (blockers, answer before Phase 1)
 

@@ -9,7 +9,8 @@
     "noFallthroughCasesInSwitch": true,
     "paths": {
       "@/*": ["./src/*"],
-      "@assets/*": ["./assets/*"]
+      "@assets/*": ["./assets/*"],
+      "@tools/*": ["./tools/*"]
     }
   },
   "include": ["**/*.ts", "**/*.tsx"],

@@ -4,6 +4,7 @@ import { defineConfig } from 'vitest/config';
 
 const srcRoot = fileURLToPath(new URL('./src', import.meta.url));
 const assetsRoot = fileURLToPath(new URL('./assets', import.meta.url));
+const toolsRoot = fileURLToPath(new URL('./tools', import.meta.url));
 
 /**
  * Vitest is used for the pure TypeScript surface only: `src/engine`, `src/levels`
@@ -19,6 +20,7 @@ export default defineConfig({
     // resolver reads tsconfig paths directly, Vitest needs the same mapping here.
     alias: [
       { find: /^@assets\//, replacement: `${assetsRoot}/` },
+      { find: /^@tools\//, replacement: `${toolsRoot}/` },
       { find: /^@\//, replacement: `${srcRoot}/` },
     ],
   },
