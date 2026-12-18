@@ -27,7 +27,9 @@ the SDK's own compatibility map — not from `latest`.
 
 ## What the scaffold does
 
-- `app/_layout.tsx` + `app/index.tsx` — expo-router stack with a dark placeholder screen.
+- `app/_layout.tsx`, `app/index.tsx`, `app/levels.tsx`, `app/play/[id].tsx` — expo-router
+  stack for the T0.1 shell, later populated by the Phase 3 home/map/gameplay screens
+  ([ui.md](ui.md)).
 - `src/theme/colors.ts`, `src/theme/spacing.ts` — the palette from the design plan
   (dark navy, cyan = powered, orange = obstacle).
 - `src/theme/colors.test.ts` — one real test so `npm test` is green from day one.

@@ -38,7 +38,8 @@ commit it locally; it lives in EAS managed credentials.
 1. Open the APK link from the build page on the phone and install it.
 2. Start Metro on the PC: `npm start` (runs `expo start --dev-client`).
 3. Open the dev client, connect to the Metro URL / scan the QR.
-4. On the placeholder screen tap **Open ads debug screen** (shown in `__DEV__` only).
+4. On the home screen scroll to **DEVELOPER CHECKS** and tap **ADS** (shown in `__DEV__`
+   only).
 5. Tap **Show rewarded ad**, watch it through, and confirm the "grants this session"
    counter increments — that counter only goes up on a real reward callback.
 6. Tap **Show interstitial** and confirm it shows and closes.

@@ -1,7 +1,8 @@
 # Audio & haptics spike (T0.3)
 
-Debug screen: `app/audio-debug.tsx`, reachable from the placeholder screen while
-`__DEV__` is true. Sound asset: `assets/sounds/tap.wav` (60 ms, 44.1 kHz mono 16-bit,
+Debug screen: `app/audio-debug.tsx`, reachable from the home screen's Developer Checks
+footer while `__DEV__` is true. The gameplay tap now uses the same 60 ms sample and
+Light haptic. Sound asset: `assets/sounds/tap.wav` (60 ms, 44.1 kHz mono 16-bit,
 generated locally as a simple decaying click).
 
 ## What it does
@@ -16,8 +17,9 @@ generated locally as a simple decaying click).
 
 ## Verify on the phone (HUMAN-GATE)
 
-Build the development APK (see [EAS_BUILD.md](EAS_BUILD.md)), open the placeholder
-screen and tap **Open audio & haptics debug screen**.
+Build the development APK (see [EAS_BUILD.md](EAS_BUILD.md)), open the home screen,
+scroll to **DEVELOPER CHECKS** and tap **AUDIO + HAPTICS**. The gameplay screen also
+plays the tap sample and fires a Light haptic on every real move.
 
 | Check | Result |
 | --- | --- |
