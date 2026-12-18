@@ -401,6 +401,72 @@ pass.
 levels are a validated generated content set, not final T7 chapter-authored/curated
 content; the optional T2.5 editor and gameplay UI remain out of scope.
 
+## D-28 — Phase 3 UI: SVG board, retargetable rotation, Zustand session store
+
+The T0 placeholder is replaced by a native-stack flow: `/` home/title, `/levels` ordered
+level map, `/play/[id]` gameplay with a completion overlay. Thin files in `app/` render
+screens from `src/features/`; debug routes remain reachable from home only in `__DEV__`.
+All 100 generated levels are selectable in this build (no sequential chapter lock yet);
+Continue opens the first unfinished id. Chapter gating/names stay T7.
+
+**Board (T3.1).** Each tile is an SVG component inside a UIKit/Android flex-wrap board;
+no Skia dependency was added because SVG is already installed, sufficient for at most
+7×7 tiles in this set, and avoids extra native surface. Art follows the engine base
+connections plus source/receiver/obstacle/lock marks. powered state uses fill/brightness,
+trace width, opacity and a glow layer in addition to colour (not hue alone). Active
+traces come only from `computeSignal` edges via `activePortMasks`; unmatched stubs stay
+dim. Tiles expose row/column/type/powered/locked accessibility labels. Board width is
+derived from `useWindowDimensions` and safe insets:
+`min(width - 24, usableHeight * 0.55, 430)`; cells share one integer size, controls are
+at least 48dp, and a ScrollView prevents clipping on short displays/large text.
+
+**State and animation (T3.2/T3.3).** `src/store/game-store.ts` is a pure Zustand wrapper
+around the engine state machine. It holds level/game/status/stars/elapsedSeconds and
+unwrapped clockwise `turns` per cell plus `turnHistory`. `tapTile` increments moves and
+turns once for a real rotation, checks `allTargetsPowered`, and sets `stars` through
+`calculateStars`; `undo` restores the engine board and previous unwrapped turns; reset
+and start clear turns/history/timer. The timer is a store `tick()` driven by a small
+clock component and pauses when the app is not active. A target angle is
+`initialRotation * 90 + turns[cell] * 90`, so 270°→0 moves 270°→360° and straight
+tiles keep turning; a tap retargets `withTiming` from the current value instead of
+queueing `+= 90°`. Rotation runs on the Reanimated UI thread (140 ms, ease-out cubic),
+with reduced motion setting the target immediately. Press feedback is a 110 ms scale to
+0.97; success overlay is a 220 ms opacity/translate/scale reveal after the save. The
+existing tap sound and Light haptic fire once per real move and a Success haptic once
+on win; visuals always carry the state independently.
+
+**Consequence:** engine/solver purity is untouched; only UI stores import Zustand, and
+native modules live in screen/hook/service layers. UI tests add store/visual coverage;
+197 tests in 19 files, typecheck, lint and Android export pass. Touch feel, visual
+layout, audio/haptic latency and fun are not verified from code — T3.6 phone playtest is
+still HUMAN-GATE pending.
+
+## D-29 — Versioned completion progress saved before the success overlay
+
+`src/store/progress.ts` is a pure versioned model:
+`{ version: 1, levels: Record<id, { stars, bestMoves, bestTimeSeconds }>, totalTimeSeconds }`.
+`parseProgress` falls back to empty on missing/corrupt/unknown-version JSON and
+sanitizes individual invalid entries. `mergeLevelCompletion` keeps the best stars,
+fewest moves and shortest time per level, and adds each completed run's elapsed seconds
+to total time. `firstUnfinishedLevel`, `getLevelProgress` and `summarizeProgress` serve
+the Continue/level-map UI. The storage service uses AsyncStorage under
+`last-signal/progress/v1`; `progress-store.ts` hydrates once from the root layout and
+falls back to fresh progress with a visible notice if loading fails.
+
+The winning tap triggers `recordCompletion` before revealing the completion overlay
+(review P1-20). On a storage error the merged result remains visible for the session,
+the return value is `false`, and the overlay shows an orange "could not be saved"
+notice. On next successful save the in-memory data is persisted as a whole. Only
+completed-run time is accumulated; an abandoned in-progress attempt is not persisted
+and no v2 migration exists yet. No native rebuild was needed for these UI changes —
+AsyncStorage/Reanimated/SVG/audio/haptics were already in the T0.2 development build;
+JS reload is enough.
+
+**Consequence:** Continue implements first-unfinished behavior and level-map stars/
+counts update reactively after persistence. All levels stay open for testing (D-28);
+chapter locks, hints, ads/settings and tutorial remain later. 7 progress tests cover the
+pure model, hydration/save failure and merge rules.
+
 ## Open decisions (blockers, answer before Phase 1)
 
 | ID | Question | Why it blocks |

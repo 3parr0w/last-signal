@@ -5,7 +5,7 @@ reaches every target. Expo (React Native) + TypeScript.
 
 - **Platform:** Android only (iOS deferred)
 - **Stack:** Expo SDK 58, TypeScript strict, expo-router, Zustand, Reanimated, expo-audio
-- **Status:** Phase 0 + Phase 1, T2.1a, T2.2, T2.1b, T2.3 and T2.4 — scaffold, EAS dev build, ads/audio debug screens, the pure-TypeScript engine (`src/engine`), the structural/semantic level validators and exact minimum-tap solver under `src/levels`/`tools`, a deterministic generator, **100 generated level JSON files plus manifest**, the app-facing ordered catalog (`src/levels`), and `levels:build`/`levels:check` CLI commands. No gameplay UI yet; device acceptance for T0.2/T0.3 is pending.
+- **Status:** Phase 0 + Phase 1, T2.1a, T2.2, T2.1b, T2.3, T2.4 and the **playable Phase 3 UI (T3.1–T3.5)** plus completion-progress persistence. The app has a home screen, 100-level map, SVG circuit board, retargetable clockwise rotation animation, Zustand game store, undo/reset, timer, HUD, completion overlay and versioned AsyncStorage progress. The pure engine, level tooling, deterministic **100-level JSON set + manifest**, generated catalog and `levels:build`/`levels:check` CLI remain in place. T3.6 phone playtest and Phase 4 polish (hints/ads/settings) are pending.
 
 ## Requirements
 
@@ -35,9 +35,10 @@ npm run levels:check # revalidate all 100 levels with the solver (read-only)
 app/          expo-router screens
 src/engine/   pure TS: types, tiles, rotation, signal, board, scoring
 src/levels/   level schema, structural validator, board conversion, generated catalog
-src/store/    Zustand stores
-src/components/  Board, Tile, HUD, overlays
-src/services/ ads, audio, haptics, save
+src/store/    Zustand game session, progress model/store
+src/components/  SVG board/tiles, press feedback, stars, signal mark
+src/features/ home, level map, gameplay/completion screens
+src/services/ progress storage (AsyncStorage)
 src/theme/    colors, spacing
 tools/        solver, semantic validator, generator, artifact/CLI tooling
 docs/         working notes and reviews
@@ -51,5 +52,6 @@ assets/levels/  100 generated level JSON files + manifest.json
 - [docs/levels.md](docs/levels.md) — level JSON format, structural and semantic validators, board conversion (T2.1a/T2.1b)
 - [docs/solver.md](docs/solver.md) — minimum-tap solver API, IDA* search, budgets (T2.2)
 - [docs/generation.md](docs/generation.md) — generator bands, scramble algorithm, artifacts, catalog and CLI (T2.3/T2.4)
+- [docs/ui.md](docs/ui.md) — playable UI architecture, SVG board, rotation animation, progress persistence and verification status
 - [docs/review-task-breakdown.fa.md](docs/review-task-breakdown.fa.md) — review of the task plan
 - [DECISIONS.md](DECISIONS.md) — decisions and open questions

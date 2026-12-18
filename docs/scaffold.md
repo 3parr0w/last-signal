@@ -101,5 +101,8 @@ T0.2/T0.3 device acceptance is still pending (HUMAN-GATE; see the checklist in
 the minimum-tap solver (T2.2, see [solver.md](solver.md)), the semantic level validator
 (T2.1b, see [levels.md](levels.md)), and the deterministic generator, 100 level JSON
 files, manifest, catalog and CLI (T2.3/T2.4, see [generation.md](generation.md)) are
-implemented. Next coding work is the Phase 3 game UI; T7 chapters/curation and the
-human device checks remain pending — see DECISIONS.md D-21, D-23, D-25..D-27.
+implemented. The playable Phase 3 UI (home, level map, SVG board, rotation animation,
+game store, completion flow) and versioned completion-progress persistence are in
+[ui.md](ui.md). Next is the **human phone playtest T3.6** plus T0.2/T0.3 acceptance;
+Phase 4 polish (hints/ads/settings), T7 chapters/curation and the device feel checks
+remain pending — see DECISIONS.md D-21, D-23, D-25..D-29.

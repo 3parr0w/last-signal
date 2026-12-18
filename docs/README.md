@@ -11,6 +11,7 @@ reviews, spikes and runbooks that the task plan asks for.
 | [levels.md](levels.md) | Level JSON format, T2.1a structural validator, T2.1b semantic validator, board conversion |
 | [solver.md](solver.md) | T2.2 minimum-tap solver: API, IDA* search, admissible heuristic, budgets |
 | [generation.md](generation.md) | T2.3/T2.4 deterministic generator, 100-level set, manifest/catalog and CLI |
+| [ui.md](ui.md) | T3.1–T3.5 playable UI, animation, accessibility, progress persistence and phone-test status |
 | [EAS_BUILD.md](EAS_BUILD.md) | EAS build commands, dev-client install and ad-spike steps (T0.2) |
 | [audio-haptics.md](audio-haptics.md) | T0.3 audio/haptics spike: approach and device checklist |
 

@@ -153,14 +153,14 @@ command. The seed check passed all 100 levels (`1..13`, 604 total optimal taps,
 
 ## Tests and scope
 
-New coverage (20 cases; suite total **183**, 15 files): seeded RNG determinism/range,
+New coverage (20 cases; suite was **183**, 15 files at T2.4, now 197 with the UI tests): seeded RNG determinism/range,
 band coverage and recommendation margin, deterministic generation with replayable
 solutions across bands/target counts, artifact manifest/read/render contracts, isolated
 build/check fixtures including stale-catalog and invalid/unverified detection, and the
 100-entry runtime catalog. `npm test`, `npm run typecheck`, `npm run lint`,
 `npm run levels:check` and `npx expo export --platform android --no-bytecode` all pass.
 
-Still outside this task: T7 chapter configuration/names and hand curation, the optional
-T2.5 dev editor (Q-05), gameplay UI, and any decision on handcrafted signature levels.
-The 100 generated levels are a validated content set, not final chapter-authored
-content.
+Still outside this tooling task: T7 chapter configuration/names and hand curation, the
+optional T2.5 dev editor (Q-05), and any decision on handcrafted signature levels. The
+playable UI that consumes the catalog is documented in [ui.md](ui.md); the 100 generated
+levels are a validated content set, not final chapter-authored content.
