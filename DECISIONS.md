@@ -333,6 +333,74 @@ cases cover valid one/two/multi-target levels, replayable taps, structural pass-
 initial-solved and unsolvable rejection, both move-count mismatches, both node/time caps,
 and invalid options (suite total 163).
 
+## D-26 — T2.3 deterministic banded generator: solved tree, scramble, solver range filter
+
+`tools/levelGenerator.ts` generates ids 1..100 from ten difficulty bands (ten ids each,
+3×3 through 7×7, optimum ranges 1–2 through 10–13, one to three targets). Each attempt
+uses a seeded LCG (`tools/random.ts`; no `Math.random()`/`Date.now()`) to build a
+simple solved tree from a random source path, plus branch paths for later bands. Tile
+types follow the tree: degree-2 opposite directions are `straight`, adjacent directions
+are `corner`, degree-3 is `tee`, and terminals have one open side. The solved
+orientation is converted to per-tile clockwise tap capacity (`states - 1`, so straight
+1, corner/tee 3); costs summing to a target inside the band are allocated across path
+tiles, and initial rotations are chosen backwards from the solved orientation.
+
+Unused cells optionally get fixed `obstacle`/`cross` or random rotatable distractors
+(increasing lock probability in later bands). Because a distractor can create a
+shortcut, the generator sends each candidate through the exact T2.2 solver with a
+default deterministic cap of 20,000 evaluations. Only an `optimal` result inside the
+band's range is accepted; `unsolvable`, `inconclusive`, or an out-of-range shortcut
+retries with a derived seed (default cap 300 attempts). The final
+`recommendedMoves = ceil(optimalMoves * 135 / 100)` follows review P1-6, and the actual
+band range is saved on `GeneratedLevel` and enforced later by `levels:check`
+(review P1-14).
+
+**Consequence:** the committed set has 100 distinct boards, optimum 1..13, target
+counts 1/2/3, sizes 3×3..7×7 and locked distractors in later bands; the seed build
+used 153 candidates and 167,301 solver evaluations. Generation is deterministic:
+rebuilding and comparing aggregate SHA-256 of all JSON/manifest/catalog files gave
+identical output. These bands are generator ranges, not T7 chapter metadata; GDD
+chapters/curation remain separate. Changing generator logic requires `levels:build`
+and `levels:check`; tests cover RNG, bands, determinism and replayable solutions.
+
+## D-27 — T2.4 generated JSON + manifest + catalog; tooling CLI
+
+The generated content lives as `assets/levels/level-001.json` .. `level-100.json` plus
+`assets/levels/manifest.json` (`schemaVersion: 1`, `count: 100`, ordered entries with
+id/file/width/height/optimalMoves/recommendedMoves). `src/levels/catalog.generated.ts`
+is generated with static JSON imports and exports `RAW_LEVELS`; it never imports the
+generator/solver. `src/levels/catalog.ts` wraps it in the app-facing
+`LEVEL_CATALOG: readonly { id, result }[]`, `LEVEL_COUNT` and `getLevel(id)`. The
+catalog runs the solver-free structural `validateLevel` when the module is evaluated;
+an invalid entry remains in its slot as `{ ok: false, issues }` (and a position whose
+JSON id differs is rejected too), so a loader can show "level unavailable" instead of
+crashing (review P1-19). The structural catalog is re-exported from
+`src/levels/index.ts`; no tooling code enters the app path.
+
+`levels:build` (`npm run levels:build`) deterministically regenerates all 100 files,
+the manifest and the catalog, formats them with the project's Prettier settings and
+removes stale `level-*.json`; it uses the generator defaults (20,000 solver
+evaluations, 300 attempts). `levels:check` (`npm run levels:check`) is read-only and
+re-parses the manifest/files, runs `validateLevelSemantics` with the 20,000 cap on
+every level, checks manifest metadata, the generator band size/target/optimum range,
+the `1.35` recommendation formula, unexpected level files, and exact stale-catalog
+source. Solver `unverified` is reported as an error rather than accepted. Exit codes
+are 0 success, 1 failure, 2 bad command.
+
+The CLI is TypeScript under `tools/` and runs through the explicit devDependencies
+`tsx ^4.23.16` and `@types/node ^24.19.5`; the CLI file carries an explicit Node type
+reference. `tools/levelGenerator.ts` and `levelArtifacts.ts` stay pure/seed-driven,
+while `levelsCli.ts` is the only non-test tool file doing fs I/O. 20 new Vitest cases (suite total
+183) cover the RNG, generator bands/determinism/replay, artifact contracts, isolated
+build/check corruption cases and the 100-entry runtime catalog; the full check also
+runs in the suite. `npm test`, typecheck, lint, `levels:check` and Android export all
+pass.
+
+**Consequence:** generated data is committed and must not be hand-edited; run
+`levels:build` after generator changes and `levels:check` before handoff. The 100
+levels are a validated generated content set, not final T7 chapter-authored/curated
+content; the optional T2.5 editor and gameplay UI remain out of scope.
+
 ## Open decisions (blockers, answer before Phase 1)
 
 | ID | Question | Why it blocks |

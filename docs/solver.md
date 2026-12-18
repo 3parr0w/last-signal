@@ -64,8 +64,9 @@ non-finite `timeLimitMs`, `TypeError` for `timeLimitMs` without `now`).
 The default is deliberately a deterministic amount of work, so results are reproducible.
 On this machine, dense scrambled fixtures up to 12×12 stayed below about 0.5 s at the
 default 6,000-evaluation cap; this is a measurement, not a wall-clock guarantee. Callers
-that need a measured time cap should pass `timeLimitMs` and `now`. Callers such as the
-T2.3 generator may raise `maxNodes` when they need the solver to finish a harder board.
+that need a measured time cap should pass `timeLimitMs` and `now`. The T2.3 generator
+and `levels:check` pass a higher deterministic cap (`20,000` evaluations) so harder
+generated boards finish within budget ([generation.md](generation.md)).
 
 ## How it searches
 
@@ -99,8 +100,8 @@ tested.
 
 ## Tests
 
-`tools/solver.test.ts` has 14 cases (the full suite has 163, including the 12 T2.1b
-semantic-validator tests):
+`tools/solver.test.ts` has 14 cases (the full suite has 183 after the generator/catalog
+additions; this includes the 12 T2.1b semantic-validator tests):
 
 - forward-wrap costs for `clockwiseTaps`, including a corner costing 3;
 - one-tap straight path, already-solved board (0 taps), locked tile, empty-target board;
@@ -119,5 +120,6 @@ semantic-validator tests):
   `validateLevel` with this solver and reports `inconclusive` as `unverified`
   ([levels.md](levels.md#semantic-validation-t21b)). This module itself only provides the
   solver.
-- Generator, level JSON, ordered catalog and CLI (`T2.3`/`T2.4`) do not exist yet.
-- The solver has no UI, no I/O and no CLI entry point yet.
+- The T2.3 generator and T2.4 level JSON/manifest/catalog/CLI now consume the solver
+  ([generation.md](generation.md)).
+- The solver module itself has no UI, no I/O and no standalone CLI entry point.

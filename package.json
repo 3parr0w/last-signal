@@ -11,7 +11,9 @@
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "levels:build": "tsx tools/levelsCli.ts build",
+    "levels:check": "tsx tools/levelsCli.ts check"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
@@ -39,11 +41,13 @@
     "react-dom": "19.3.0"
   },
   "devDependencies": {
+    "@types/node": "^24.19.5",
     "@types/react": "~19.3.0",
     "babel-preset-expo": "~58.0.30",
     "eslint": "^9.39.5",
     "eslint-config-expo": "~58.0.4",
     "prettier": "^3.10.2",
+    "tsx": "^4.23.16",
     "typescript": "~6.0.3",
     "vitest": "^5.1.2"
   }

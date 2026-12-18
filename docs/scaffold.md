@@ -20,6 +20,7 @@ of the T0.1 acceptance criteria.
 | babel-preset-expo | ~58.0.30 (dev) | `babel.config.js` resolves it from the project root; npm nested it under `expo/`, so it is an explicit devDependency |
 | vitest | ^5.1.2 | Engine + tooling tests |
 | eslint / eslint-config-expo / prettier | 9.39.x / 58.0.4 / 3.10.x | Lint + formatting |
+| tsx / @types/node | ^4.23.16 / ^24.19.5 (dev) | TypeScript runner for the level CLI and Node type declarations |
 
 All versions except the dev tools come from `node_modules/expo/bundledNativeModules.json`,
 the SDK's own compatibility map — not from `latest`.
@@ -60,6 +61,8 @@ npm run typecheck   # tsc --noEmit
 npm test            # vitest run
 npm run lint
 npm start           # expo start --dev-client; open the QR in the EAS development build
+npm run levels:build # regenerate the deterministic 100-level set + catalog
+npm run levels:check # semantic/artifact check without writing
 ```
 
 ## Environment notes for the next agent
@@ -94,9 +97,9 @@ npm start           # expo start --dev-client; open the QR in the EAS developmen
 
 T0.2/T0.3 device acceptance is still pending (HUMAN-GATE; see the checklist in
 [EAS_BUILD.md](EAS_BUILD.md) and [audio-haptics.md](audio-haptics.md)). The engine
-(Phase 1), the level schema + structural validator (T2.1a, see
-[levels.md](levels.md)), and the minimum-tap solver (T2.2, see
-[solver.md](solver.md)), and the semantic level validator (T2.1b, see
-[levels.md](levels.md)) are implemented. Next is the generator/catalog
-(T2.3/T2.4), after the still-pending human device checks — see DECISIONS.md D-21,
-D-23 and D-25.
+(Phase 1), the level schema + structural validator (T2.1a, see [levels.md](levels.md)),
+the minimum-tap solver (T2.2, see [solver.md](solver.md)), the semantic level validator
+(T2.1b, see [levels.md](levels.md)), and the deterministic generator, 100 level JSON
+files, manifest, catalog and CLI (T2.3/T2.4, see [generation.md](generation.md)) are
+implemented. Next coding work is the Phase 3 game UI; T7 chapters/curation and the
+human device checks remain pending — see DECISIONS.md D-21, D-23, D-25..D-27.

@@ -11,7 +11,8 @@ Semantic validation needs the solver and therefore lives outside that app-facing
 in [tools/levelValidator.ts](../tools/levelValidator.ts), with tests in
 [tools/levelValidator.test.ts](../tools/levelValidator.test.ts). It composes the
 structural validator with the solver and is intended for tooling/build-time checks
-(D-21, D-25).
+(D-21, D-25). The generated 100-level set, manifest, app-facing catalog and CLI
+commands are covered in [generation.md](generation.md).
 
 ## Format
 
@@ -122,8 +123,8 @@ uses the solver's default 6,000-evaluation cap unless overridden. Invalid solver
 values throw the same `RangeError`/`TypeError` as the solver when it is called.
 
 The semantic validator is not re-exported from `src/levels/index.ts`: the app-facing
-level layer stays solver-free. Build/check tooling and the future generator/catalog
-(T2.3/T2.4) can import it from `tools/levelValidator.ts`.
+level layer stays solver-free. The generator and `levels:build` / `levels:check` tooling
+import it from `tools/levelValidator.ts` (T2.3/T2.4).
 
 ## Converting to a board
 
@@ -141,7 +142,9 @@ the cell array).
 
 ## Still outside the current level tooling
 
-- Level JSON files, the ordered catalog, `levels:build` / `levels:check` (T2.3/T2.4).
-- Generator and curating are still pending (T2.3, T7.x). The T2.2 solver
-  ([solver.md](solver.md)) and T2.1b semantic validator exist under `tools/`.
+- T7 chapter configuration/names and hand curation are still pending; the 100 generated
+  levels are a validated content set, not final chapter-authored content.
+- The optional T2.5 dev editor (Q-05) does not exist. The T2.2 solver, T2.1b semantic
+  validator, T2.3 generator and T2.4 artifacts/CLI now exist under `tools/` and
+  `assets/levels`.
 - A chapter/name field: the schema is intentionally minimal until T7.1 needs grouping.

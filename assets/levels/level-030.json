@@ -1,0 +1,70 @@
+{
+  "id": 30,
+  "width": 4,
+  "height": 4,
+  "source": {
+    "x": 1,
+    "y": 3,
+    "direction": "W"
+  },
+  "targets": [
+    {
+      "x": 1,
+      "y": 1,
+      "direction": "N"
+    }
+  ],
+  "tiles": [
+    {
+      "x": 0,
+      "y": 0,
+      "type": "corner",
+      "rotation": 2,
+      "locked": false
+    },
+    {
+      "x": 1,
+      "y": 0,
+      "type": "corner",
+      "rotation": 2,
+      "locked": false
+    },
+    {
+      "x": 0,
+      "y": 1,
+      "type": "straight",
+      "rotation": 0,
+      "locked": false
+    },
+    {
+      "x": 2,
+      "y": 1,
+      "type": "straight",
+      "rotation": 1,
+      "locked": false
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "type": "straight",
+      "rotation": 0,
+      "locked": false
+    },
+    {
+      "x": 3,
+      "y": 2,
+      "type": "corner",
+      "rotation": 0,
+      "locked": false
+    },
+    {
+      "x": 0,
+      "y": 3,
+      "type": "corner",
+      "rotation": 3,
+      "locked": false
+    }
+  ],
+  "optimalMoves": 4,
+  "recommendedMoves": 6
+}

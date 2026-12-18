@@ -1,0 +1,91 @@
+{
+  "id": 21,
+  "width": 4,
+  "height": 4,
+  "source": {
+    "x": 3,
+    "y": 3,
+    "direction": "W"
+  },
+  "targets": [
+    {
+      "x": 3,
+      "y": 0,
+      "direction": "W"
+    }
+  ],
+  "tiles": [
+    {
+      "x": 0,
+      "y": 0,
+      "type": "corner",
+      "rotation": 3,
+      "locked": false
+    },
+    {
+      "x": 1,
+      "y": 0,
+      "type": "straight",
+      "rotation": 1,
+      "locked": false
+    },
+    {
+      "x": 2,
+      "y": 0,
+      "type": "straight",
+      "rotation": 1,
+      "locked": false
+    },
+    {
+      "x": 0,
+      "y": 1,
+      "type": "straight",
+      "rotation": 0,
+      "locked": false
+    },
+    {
+      "x": 2,
+      "y": 1,
+      "type": "corner",
+      "rotation": 1,
+      "locked": false
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "type": "straight",
+      "rotation": 0,
+      "locked": false
+    },
+    {
+      "x": 3,
+      "y": 2,
+      "type": "obstacle",
+      "rotation": 0,
+      "locked": false
+    },
+    {
+      "x": 0,
+      "y": 3,
+      "type": "corner",
+      "rotation": 0,
+      "locked": false
+    },
+    {
+      "x": 1,
+      "y": 3,
+      "type": "straight",
+      "rotation": 1,
+      "locked": false
+    },
+    {
+      "x": 2,
+      "y": 3,
+      "type": "straight",
+      "rotation": 0,
+      "locked": false
+    }
+  ],
+  "optimalMoves": 3,
+  "recommendedMoves": 5
+}

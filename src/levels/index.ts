@@ -1,3 +1,4 @@
-// Public surface for level data: schema, validator and board conversion (T2.1a).
-// Generated level JSON and the id-ordered catalog are wired in T2.3/T2.4.
+// Public surface for level data: schema, structural validator, board conversion and
+// the generated id-ordered catalog (T2.1a/T2.4). Solver/semantic validation stays in tools/.
 export * from '@/levels/levelSchema';
+export * from '@/levels/catalog';

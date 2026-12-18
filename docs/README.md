@@ -10,6 +10,7 @@ reviews, spikes and runbooks that the task plan asks for.
 | [engine.md](engine.md) | Phase 1 engine: modules, public API, invariants |
 | [levels.md](levels.md) | Level JSON format, T2.1a structural validator, T2.1b semantic validator, board conversion |
 | [solver.md](solver.md) | T2.2 minimum-tap solver: API, IDA* search, admissible heuristic, budgets |
+| [generation.md](generation.md) | T2.3/T2.4 deterministic generator, 100-level set, manifest/catalog and CLI |
 | [EAS_BUILD.md](EAS_BUILD.md) | EAS build commands, dev-client install and ad-spike steps (T0.2) |
 | [audio-haptics.md](audio-haptics.md) | T0.3 audio/haptics spike: approach and device checklist |
 

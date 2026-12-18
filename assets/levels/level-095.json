@@ -1,0 +1,234 @@
+{
+  "id": 95,
+  "width": 7,
+  "height": 7,
+  "source": {
+    "x": 4,
+    "y": 1,
+    "direction": "N"
+  },
+  "targets": [
+    {
+      "x": 5,
+      "y": 4,
+      "direction": "N"
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "direction": "E"
+    },
+    {
+      "x": 5,
+      "y": 6,
+      "direction": "E"
+    }
+  ],
+  "tiles": [
+    {
+      "x": 0,
+      "y": 0,
+      "type": "tee",
+      "rotation": 3,
+      "locked": true
+    },
+    {
+      "x": 4,
+      "y": 0,
+      "type": "corner",
+      "rotation": 1,
+      "locked": false
+    },
+    {
+      "x": 5,
+      "y": 0,
+      "type": "straight",
+      "rotation": 1,
+      "locked": false
+    },
+    {
+      "x": 6,
+      "y": 0,
+      "type": "corner",
+      "rotation": 0,
+      "locked": false
+    },
+    {
+      "x": 2,
+      "y": 1,
+      "type": "cross",
+      "rotation": 0,
+      "locked": false
+    },
+    {
+      "x": 3,
+      "y": 1,
+      "type": "tee",
+      "rotation": 1,
+      "locked": false
+    },
+    {
+      "x": 5,
+      "y": 1,
+      "type": "corner",
+      "rotation": 3,
+      "locked": false
+    },
+    {
+      "x": 6,
+      "y": 1,
+      "type": "corner",
+      "rotation": 3,
+      "locked": false
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "type": "corner",
+      "rotation": 0,
+      "locked": true
+    },
+    {
+      "x": 1,
+      "y": 2,
+      "type": "tee",
+      "rotation": 3,
+      "locked": false
+    },
+    {
+      "x": 2,
+      "y": 2,
+      "type": "corner",
+      "rotation": 0,
+      "locked": false
+    },
+    {
+      "x": 5,
+      "y": 2,
+      "type": "corner",
+      "rotation": 1,
+      "locked": false
+    },
+    {
+      "x": 6,
+      "y": 2,
+      "type": "corner",
+      "rotation": 0,
+      "locked": false
+    },
+    {
+      "x": 2,
+      "y": 3,
+      "type": "cross",
+      "rotation": 0,
+      "locked": false
+    },
+    {
+      "x": 3,
+      "y": 3,
+      "type": "corner",
+      "rotation": 2,
+      "locked": true
+    },
+    {
+      "x": 4,
+      "y": 3,
+      "type": "cross",
+      "rotation": 0,
+      "locked": false
+    },
+    {
+      "x": 5,
+      "y": 3,
+      "type": "corner",
+      "rotation": 1,
+      "locked": false
+    },
+    {
+      "x": 6,
+      "y": 3,
+      "type": "tee",
+      "rotation": 3,
+      "locked": false
+    },
+    {
+      "x": 0,
+      "y": 4,
+      "type": "tee",
+      "rotation": 3,
+      "locked": true
+    },
+    {
+      "x": 1,
+      "y": 4,
+      "type": "corner",
+      "rotation": 2,
+      "locked": false
+    },
+    {
+      "x": 2,
+      "y": 4,
+      "type": "obstacle",
+      "rotation": 0,
+      "locked": false
+    },
+    {
+      "x": 3,
+      "y": 4,
+      "type": "corner",
+      "rotation": 1,
+      "locked": true
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "type": "obstacle",
+      "rotation": 0,
+      "locked": false
+    },
+    {
+      "x": 6,
+      "y": 4,
+      "type": "straight",
+      "rotation": 1,
+      "locked": false
+    },
+    {
+      "x": 3,
+      "y": 5,
+      "type": "obstacle",
+      "rotation": 0,
+      "locked": false
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "type": "straight",
+      "rotation": 0,
+      "locked": false
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "type": "tee",
+      "rotation": 2,
+      "locked": false
+    },
+    {
+      "x": 2,
+      "y": 6,
+      "type": "obstacle",
+      "rotation": 0,
+      "locked": false
+    },
+    {
+      "x": 6,
+      "y": 6,
+      "type": "corner",
+      "rotation": 2,
+      "locked": false
+    }
+  ],
+  "optimalMoves": 13,
+  "recommendedMoves": 18
+}
