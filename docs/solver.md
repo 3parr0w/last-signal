@@ -36,15 +36,17 @@ type SolveResult =
   the board has no source/target). The engine's rule that a board with no target is never
   solved applies here too.
 - `inconclusive` means a work cap was reached before optimality was proved. It is **not**
-  evidence that the board is unsolvable and has no `taps`/`optimalMoves` field. T2.1b
-  must keep this case distinct from `unsolvable`.
+  evidence that the board is unsolvable and has no `taps`/`optimalMoves` field. The T2.1b
+  validator keeps this case distinct as `unverified` (see
+  [levels.md](levels.md#semantic-validation-t21b)).
 - `nodes` counts heuristic evaluations actually performed; this is the unit of `maxNodes`
   (cache hits are free). A solved initial board returns `nodes: 0`.
 
 `solveLevel` is a thin wrapper around `levelToBoard`. It expects a structurally valid
 `LevelDefinition` (run `validateLevel` on untrusted JSON first) and **ignores** the
 level's declared `optimalMoves`/`recommendedMoves`: it computes the real optimum from the
-board. That is what T2.1b will compare against.
+board. The T2.1b validator compares that real optimum against the declared value; its
+`valid` result includes the true optimum and solution only after the exact solver finishes.
 
 ### Budget options
 
@@ -97,7 +99,8 @@ tested.
 
 ## Tests
 
-`tools/solver.test.ts` has 14 cases (the full suite has 151):
+`tools/solver.test.ts` has 14 cases (the full suite has 163, including the 12 T2.1b
+semantic-validator tests):
 
 - forward-wrap costs for `clockwiseTaps`, including a corner costing 3;
 - one-tap straight path, already-solved board (0 taps), locked tile, empty-target board;
@@ -110,10 +113,11 @@ tested.
   assignments; status and optimum must match and every returned tap list is replayed
   through `rotateTile`/`computeSignal`.
 
-## Out of scope
+## Integration and out of scope
 
-- T2.1b semantic validator (solvable, initial state unsolved, optimum matches
-  `optimalMoves`) is still the next integration step; this module only provides the
+- T2.1b semantic validation is implemented in `tools/levelValidator.ts`; it composes
+  `validateLevel` with this solver and reports `inconclusive` as `unverified`
+  ([levels.md](levels.md#semantic-validation-t21b)). This module itself only provides the
   solver.
 - Generator, level JSON, ordered catalog and CLI (`T2.3`/`T2.4`) do not exist yet.
 - The solver has no UI, no I/O and no CLI entry point yet.

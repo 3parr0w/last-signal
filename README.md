@@ -5,7 +5,7 @@ reaches every target. Expo (React Native) + TypeScript.
 
 - **Platform:** Android only (iOS deferred)
 - **Stack:** Expo SDK 58, TypeScript strict, expo-router, Zustand, Reanimated, expo-audio
-- **Status:** Phase 0 + Phase 1, T2.1a and the T2.2 solver — scaffold, EAS dev build, ads/audio debug screens, the pure-TypeScript engine (`src/engine`), the level JSON schema + structural validator (`src/levels`), and the budgeted exact minimum-tap solver (`tools/solver.ts`). No gameplay UI, semantic validator, generator or level JSON yet; device acceptance for T0.2/T0.3 is pending.
+- **Status:** Phase 0 + Phase 1, T2.1a, T2.2 and T2.1b — scaffold, EAS dev build, ads/audio debug screens, the pure-TypeScript engine (`src/engine`), the level JSON schema + structural validator (`src/levels`), the budgeted exact minimum-tap solver (`tools/solver.ts`), and the three-way semantic level validator (`tools/levelValidator.ts`, `valid | invalid | unverified`). No gameplay UI, generator or level JSON yet; device acceptance for T0.2/T0.3 is pending.
 
 ## Requirements
 
@@ -37,7 +37,7 @@ src/store/    Zustand stores
 src/components/  Board, Tile, HUD, overlays
 src/services/ ads, audio, haptics, save
 src/theme/    colors, spacing
-tools/        solver, generator, validator, CLI
+tools/        solver + semantic validator; generator and CLI later
 docs/         working notes and reviews
 ```
 
@@ -45,7 +45,7 @@ docs/         working notes and reviews
 
 - [docs/scaffold.md](docs/scaffold.md) — what exists today, versions, next step
 - [docs/engine.md](docs/engine.md) — engine modules, public API, invariants
-- [docs/levels.md](docs/levels.md) — level JSON format, structural validator, board conversion (T2.1a)
+- [docs/levels.md](docs/levels.md) — level JSON format, structural and semantic validators, board conversion (T2.1a/T2.1b)
 - [docs/solver.md](docs/solver.md) — minimum-tap solver API, IDA* search, budgets (T2.2)
 - [docs/review-task-breakdown.fa.md](docs/review-task-breakdown.fa.md) — review of the task plan
 - [DECISIONS.md](DECISIONS.md) — decisions and open questions

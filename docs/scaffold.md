@@ -96,6 +96,7 @@ T0.2/T0.3 device acceptance is still pending (HUMAN-GATE; see the checklist in
 [EAS_BUILD.md](EAS_BUILD.md) and [audio-haptics.md](audio-haptics.md)). The engine
 (Phase 1), the level schema + structural validator (T2.1a, see
 [levels.md](levels.md)), and the minimum-tap solver (T2.2, see
-[solver.md](solver.md)) are implemented. The next coding step is semantic level
-validation (T2.1b), which consumes the solver — see DECISIONS.md D-21 and D-23 — then
-the generator/catalog (T2.3/T2.4).
+[solver.md](solver.md)), and the semantic level validator (T2.1b, see
+[levels.md](levels.md)) are implemented. Next is the generator/catalog
+(T2.3/T2.4), after the still-pending human device checks — see DECISIONS.md D-21,
+D-23 and D-25.

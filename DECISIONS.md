@@ -297,6 +297,42 @@ app/src imports work; the app does not import tool modules.
 **Consequence:** tools tests use `@tools/solver`; adding another tools module is imported
 the same way. TypeScript, Vitest and Metro all read the same tsconfig path mapping.
 
+## D-25 — T2.1b semantic validator: three-way tooling-layer composition
+
+`validateLevel` remains the solver-free structural entry point in `src/levels/levelSchema.ts`
+(D-21); it stays on the app-facing level surface. T2.1b adds
+`validateLevelSemantics(input, options?)` in `tools/levelValidator.ts`. It accepts an
+untrusted JSON value, runs `validateLevel` first, and only for a normalized valid level
+checks the initial signal, solves the level, and compares the declared move counts with
+the real optimum. The semantic validator is deliberately not re-exported from
+`src/levels/index.ts`, so importing app level code cannot pull in the solver.
+
+The result is a three-way discriminated union:
+
+- `valid` carries the normalized level, the proven `optimalMoves`, the replayable
+  minimum-tap `taps` solution, and solver `nodes`;
+- `invalid` carries `LevelIssue` objects (same `{ path, message }` shape as structural
+  validation) for structural failures, an already-solved initial state (path `''`), an
+  unsolvable board (path `''`), an `optimalMoves` mismatch, or a `recommendedMoves` below
+  the true optimum;
+- `unverified` carries the solver's `stopReason` and `nodes`, with no issues and no
+  solution. It is returned when the solver hits `node-limit` or `time-limit`; it is never
+  treated as `invalid` or `unsolvable`.
+
+Checks are ordered: structure, then initial state (`computeSignal` must not already power
+every target), then the exact solver. `recommendedMoves` must be at least the computed
+optimum even when the declared `optimalMoves` is itself wrong, so a too-low pair can
+report both field paths. `SolveOptions` are forwarded unchanged; the default remains the
+solver's deterministic 6,000-evaluation cap, and a caller can raise `maxNodes` (or pass
+`timeLimitMs` with an injected `now`) for a harder candidate. Invalid solver option values
+throw the solver's existing `RangeError`/`TypeError` when the solver runs.
+
+**Consequence:** T2.3/T2.4 generator and catalog/check tooling can call this complete
+validator; app runtime loading can keep calling the structural validator. 12 new Vitest
+cases cover valid one/two/multi-target levels, replayable taps, structural pass-through,
+initial-solved and unsolvable rejection, both move-count mismatches, both node/time caps,
+and invalid options (suite total 163).
+
 ## Open decisions (blockers, answer before Phase 1)
 
 | ID | Question | Why it blocks |
